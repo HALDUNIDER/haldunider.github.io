@@ -76,7 +76,9 @@ a{color:var(--bor)}
   var S = {
     lang: 'tr', c1: false, c2: false, role: 'Mezun', level: 'Yüksek Lisans', view: 'list', region: 'Tümü',
     tab: 'people', city: 'Tümü', aim: 'Eğitim', sent: false,
-    prefs: { tel: false, mail: true, meet: true, push: true }
+    prefs: { tel: false, mail: true, meet: true, push: true },
+    okuyor: true, calisiyor: true,
+    ihu: [{ lvl: 'Lisans', prog: 'Siyaset Bilimi', ek: 'ÇAP', ekp: 'Tarih', yil: '2021', devam: false }, { lvl: 'Yüksek Lisans', prog: 'Medeniyet Araştırmaları', ek: 'Yok', ekp: '', yil: '2023', devam: false }]
   };
   var app = document.getElementById('app');
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
@@ -147,15 +149,30 @@ a{color:var(--bor)}
       '<button class="btn ' + (ok ? 'p' : 'dis') + '" ' + (ok ? 'data-go="profil-olustur"' : 'disabled') + ' style="margin-top:6px">Onayla ve Devam Et</button></div>';
   };
   V['profil-olustur'] = function () {
-    function f(l, ph, im) { return '<label class="f">' + l + '<input placeholder="' + ph + '"' + (im ? ' inputmode="numeric"' : '') + '></label>'; }
+    function f(l, ph, extra) { return '<label class="f">' + l + '<input placeholder="' + ph + '"' + (extra || '') + '></label>'; }
+    function ihuCard(e, i) {
+      var lv = ['Lisans', 'Yüksek Lisans', 'Doktora'].map(function (x) { return '<button class="pill' + (e.lvl === x ? ' on' : '') + '" data-ih="' + i + ':lvl" data-val="' + x + '" style="min-height:40px;padding:0 13px;font-size:15px">' + x + '</button>'; }).join('');
+      var ek = ['Yok', 'ÇAP', 'Yandal'].map(function (x) { return '<button class="pill' + (e.ek === x ? ' on' : '') + '" data-ih="' + i + ':ek" data-val="' + x + '" style="min-height:40px;padding:0 13px;font-size:15px">' + x + '</button>'; }).join('');
+      return '<div class="card" style="padding:14px 14px 4px;margin-bottom:10px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:16px;font-weight:600;color:#001E60">' + (i + 1) + '. Program</span>' + (i > 0 ? '<button data-act="ihsil" data-i="' + i + '" style="min-height:40px;border:0;background:none;color:#9D2235;font-size:15px">Kaldır</button>' : '') + '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' + lv + '</div>' +
+        '<label class="f">Bölüm ya da Program<input data-ihv="' + i + ':prog" value="' + esc(e.prog) + '" placeholder="Siyaset Bilimi"></label>' +
+        (e.lvl === 'Lisans' ? '<div class="muted" style="font-size:15px;margin-bottom:6px">Çift Anadal ya da Yandal</div><div style="display:flex;gap:6px;margin-bottom:12px">' + ek + '</div>' +
+          (e.ek !== 'Yok' ? '<label class="f">' + e.ek + ' Programı<input data-ihv="' + i + ':ekp" value="' + esc(e.ekp) + '" placeholder="Tarih"></label>' : '') : '') +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end"><label class="f">Mezuniyet Yılı<input data-ihv="' + i + ':yil" value="' + esc(e.devam ? '' : e.yil) + '" placeholder="2021" inputmode="numeric"' + (e.devam ? ' disabled' : '') + '></label>' +
+        '<label class="ck" style="margin-bottom:14px"><input type="checkbox" data-ihc="' + i + ':devam"' + (e.devam ? ' checked' : '') + '><span>Devam ediyor</span></label></div></div>';
+    }
+    function tog(k, l) { return '<button class="pill' + (S[k] ? ' on' : '') + '" data-tog="' + k + '">' + (S[k] ? '✓ ' : '') + l + '</button>'; }
     return backBar('riza', 'Adım 2 / 3') + '<div class="pad" style="padding-top:6px"><h1 class="h1">Profilinizi Oluşturun</h1><p class="muted" style="margin:8px 0 0;font-size:16px;line-height:1.4">Bu bilgiler rehberde sizi bulmak isteyen mezunlara yol gösterir.</p></div>' +
       '<div class="scroll pad" style="padding-bottom:16px">' +
       '<div class="lbl" style="margin:22px 0 10px">İHÜ ile Bağınız</div><div style="display:flex;flex-wrap:wrap;gap:8px">' + pills(['Mezun', 'Öğrenci', 'Akademik Personel', 'İdari Personel'], 'role') + '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">' + f('Bölüm', 'Siyaset Bilimi') + f('Mezuniyet Yılı', '2023', 1) + '</div>' +
-      '<div class="lbl" style="margin:10px 0 10px">Şu Anki Eğitiminiz</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">' + pills(['Okumuyorum', 'Lisans', 'Yüksek Lisans', 'Doktora'], 'level') + '</div>' +
-      f('Üniversite', 'Saraybosna Üniversitesi') + f('Program', 'Uluslararası İlişkiler Yüksek Lisansı') +
-      '<div class="lbl" style="margin:22px 0 10px">Çalışma Hayatınız</div>' + f('Kurum', 'Çalıştığınız kurum') +
-      '<label class="f">Sektör<select><option>Seçiniz</option><option>Akademi</option><option>Kamu</option><option>Özel Sektör</option><option>Sivil Toplum</option><option>Medya</option></select></label>' +
+      '<div class="lbl" style="margin:22px 0 4px">İHÜ’deki Eğitiminiz</div><p class="muted" style="margin:0 0 10px;font-size:15px;line-height:1.4">İHÜ’de hem lisans hem lisansüstü okuduysanız her birini ayrı ekleyin.</p>' +
+      S.ihu.map(ihuCard).join('') +
+      '<button class="btn s" data-act="ihekle" style="min-height:46px;font-size:17px;border-style:dashed">+ Başka Bir İHÜ Programı Ekle</button>' +
+      '<div class="lbl" style="margin:26px 0 4px">Şu Anki Durumunuz</div><p class="muted" style="margin:0 0 10px;font-size:15px">İkisi birden de olabilir.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">' + tog('okuyor', 'Okuyorum') + tog('calisiyor', 'Çalışıyorum') + '</div>' +
+      (S.okuyor ? '<div class="card" style="padding:14px 14px 2px;margin-bottom:10px"><div style="font-size:16px;font-weight:600;color:#001E60;margin-bottom:10px">Eğitim</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' + ['Lisans', 'Yüksek Lisans', 'Doktora'].map(function (x) { return '<button class="pill' + (S.level === x ? ' on' : '') + '" data-set="level" data-val="' + x + '" style="min-height:40px;padding:0 13px;font-size:15px">' + x + '</button>'; }).join('') + '</div>' + f('Üniversite', 'Saraybosna Üniversitesi') + f('Program', 'Uluslararası İlişkiler') + '</div>' : '') +
+      (S.calisiyor ? '<div class="card" style="padding:14px 14px 2px;margin-bottom:10px"><div style="font-size:16px;font-weight:600;color:#001E60;margin-bottom:10px">İş</div>' + f('Kurum', 'Çalıştığınız kurum') + f('Unvan', 'Proje koordinatörü') + '<label class="f">Sektör<select><option>Seçiniz</option><option>Akademi</option><option>Kamu</option><option>Özel Sektör</option><option>Sivil Toplum</option><option>Medya</option></select></label></div>' : '') +
       '<div class="lbl" style="margin:22px 0 10px">Yaşadığınız Yer</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + f('Ülke', 'Bosna-Hersek') + f('Şehir', 'Saraybosna') + '</div></div>' +
       '<div class="pad" style="padding-top:12px;padding-bottom:calc(var(--bot) + 20px);border-top:1px solid var(--cz)"><button class="btn p" data-go="onay">Başvuruyu Gönder</button></div>';
   };
@@ -236,9 +253,9 @@ a{color:var(--bor)}
   };
   V.ulke = function () {
     var P = [
-      ['LM', 'Lejla M.', 'Yüksek Lisans', 'İHÜ Siyaset Bilimi, 2022', 'Saraybosna Üniversitesi, Uluslararası İlişkiler', 'Sivil toplum, proje koordinatörü', 'Saraybosna'],
+      ['LM', 'Lejla M.', 'Yüksek Lisans', 'İHÜ Siyaset Bilimi ve Tarih (ÇAP), 2020. İHÜ Yüksek Lisans, 2022', 'Saraybosna Üniversitesi, Uluslararası İlişkiler', 'Sivil toplum, proje koordinatörü', 'Saraybosna'],
       ['EH', 'Emir H.', 'Doktora', 'İHÜ Tarih, 2021', 'Saraybosna Üniversitesi, Osmanlı Tarihi', 'Akademi, araştırma görevlisi', 'Saraybosna'],
-      ['AK', 'Amina K.', 'Lisans', 'İHÜ Psikoloji, 2023', 'Eğitimini tamamladı', 'Özel sektör, insan kaynakları uzmanı', 'Mostar'],
+      ['AK', 'Amina K.', 'Lisans', 'İHÜ Psikoloji, İşletme yandalı, 2023', 'Eğitimini tamamladı', 'Özel sektör, insan kaynakları uzmanı', 'Mostar'],
       ['TS', 'Tarık S.', 'Yüksek Lisans', 'İHÜ İktisat, 2022', 'Zenica Üniversitesi, Finans', 'Kamu, kalkınma ajansı', 'Zenica']
     ].filter(function (p) { return S.city === 'Tümü' || p[6] === S.city; });
     var tips = [
@@ -284,9 +301,9 @@ a{color:var(--bor)}
     var soon = [['Aidat ve Bağış', 'Öde düğmesi haldunider.org üzerindeki güvenli ödeme sayfasını açar.'], ['Etkinlik Takvimi', 'Etkinliğe kayıt ve girişte QR kodla katılım.'], ['Kariyer', 'İş ve staj ilanları, CV havuzu.'], ['Mentor Eşleştirme', 'Başvurduğunuz üniversitede okumuş bir mezunla tanışın.'], ['Mezunlardan Haberler', 'Yeni iş, terfi ve yayın haberleri.'], ['Mezun Elçisi', 'Ülke temsilcileri profilde rozetle görünür.'], ['Dijital Üyelik Kartı', 'Kurumsal iş birlikleri ve üyelere özel indirimler.'], ['Mezunların Dünya Haritası', 'Bütün mezunlarımızı tek haritada görün.']];
     function info(a, b) { return '<div class="r"><span>' + a + '</span><span class="muted" style="text-align:right">' + b + '</span></div>'; }
     return '<div class="scroll pad top" style="padding-bottom:24px">' +
-      '<div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:64px;height:64px;font-size:24px">AY</span><div><h1 class="h1" style="font-size:28px">Ayşe Y.</h1><div class="muted" style="font-size:16px">Mezun, İHÜ Sosyoloji 2023</div></div></div>' +
+      '<div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:64px;height:64px;font-size:24px">AY</span><div><h1 class="h1" style="font-size:28px">Ayşe Y.</h1><div class="muted" style="font-size:16px">Mezun, İHÜ Sosyoloji 2021 ve 2023</div></div></div>' +
       '<div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px"><div><div class="muted" style="font-size:15px">Son güncelleme</div><div style="font-size:18px;font-weight:600;color:#001E60">20 Haziran 2026</div></div><button data-go="profil-olustur" style="min-height:44px;padding:0 16px;border-radius:10px;background:#9D2235;color:#fff;font-size:17px;font-weight:600;border:0">Güncelle</button></div>' +
-      '<div class="lbl" style="margin:24px 0 10px">Bilgilerim</div><div class="card">' + info('Eğitim', 'Yüksek Lisans') + info('Üniversite', 'Londra Üniversitesi') + info('Program', 'Kalkınma Çalışmaları') + info('Sektör', 'Sivil Toplum') + info('Konum', 'Londra, İngiltere') + '</div>' +
+      '<div class="lbl" style="margin:24px 0 10px">Bilgilerim</div><div class="card">' + info('İHÜ Lisans', 'Sosyoloji ve Felsefe (ÇAP), 2021') + info('İHÜ Yüksek Lisans', 'Sosyoloji, 2023') + info('Şu An', 'Okuyor ve çalışıyor') + info('Eğitim', 'Yüksek Lisans') + info('Üniversite', 'Londra Üniversitesi') + info('Program', 'Kalkınma Çalışmaları') + info('Sektör', 'Sivil Toplum') + info('Konum', 'Londra, İngiltere') + '</div>' +
       '<div class="lbl" style="margin:24px 0 10px">Gizlilik</div><div class="card">' + L.map(function (x) { var on = S.prefs[x[0]]; return '<div class="r"><span>' + x[1] + '</span><button class="sw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" aria-label="' + x[1] + '" data-pref="' + x[0] + '"></button></div>'; }).join('') + '</div>' +
       '<p class="muted" style="margin:8px 4px 0;font-size:14px">Profiliniz yalnızca onaylı üyelere görünür.</p>' +
       '<div class="lbl" style="margin:24px 0 10px">Yakında</div><div class="card">' + soon.map(function (s, i) { return '<div style="padding:12px 16px;' + (i < soon.length - 1 ? 'border-bottom:1px solid #EDE9DF' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:17px;font-weight:600;color:#001E60">' + s[0] + '</span><span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#4B5672;border:1px dashed #A07E2C;border-radius:10px;padding:1px 8px">YAKINDA</span></div><div class="muted" style="font-size:15px;line-height:1.4;margin-top:2px">' + s[1] + '</div></div>'; }).join('') + '</div>' +
@@ -302,19 +319,24 @@ a{color:var(--bor)}
   function rerender() { var sc = app.querySelectorAll('.scroll'), pos = [].map.call(sc, function (e) { return e.scrollTop; }); render(); var f = app.firstChild; if (f) f.classList.remove('fade'); [].forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (pos[i]) e.scrollTop = pos[i]; }); }
 
   app.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-go],[data-set],[data-act],[data-pref]');
+    var t = e.target.closest('[data-go],[data-set],[data-act],[data-pref],[data-ih],[data-tog]');
     if (!t) return;
     if (t.dataset.tips) S.tab = 'tips';
     if (t.dataset.go) { if (t.dataset.go === 'ulke' && !t.dataset.tips && route() !== 'ulke' && route() !== 'bulusma') S.tab = 'people'; if (t.dataset.go === 'bulusma') S.sent = false; go(t.dataset.go); return; }
     if (t.dataset.set) { S[t.dataset.set] = t.dataset.val; rerender(); return; }
+    if (t.dataset.ih) { var q = t.dataset.ih.split(':'); S.ihu[+q[0]][q[1]] = t.dataset.val; rerender(); return; }
+    if (t.dataset.tog) { S[t.dataset.tog] = !S[t.dataset.tog]; rerender(); return; }
     if (t.dataset.pref) { S.prefs[t.dataset.pref] = !S.prefs[t.dataset.pref]; rerender(); return; }
     var a = t.dataset.act;
     if (a === 'uye') { localStorage.setItem('hu_uye', '1'); location.replace('#/ana'); }
     if (a === 'bulusma') { S.sent = false; go('bulusma'); }
+    if (a === 'ihekle') { S.ihu.push({ lvl: 'Yüksek Lisans', prog: '', ek: 'Yok', ekp: '', yil: '', devam: false }); rerender(); }
+    if (a === 'ihsil') { S.ihu.splice(+t.dataset.i, 1); rerender(); }
     if (a === 'gonder') { S.sent = true; rerender(); }
     if (a === 'cikis') { localStorage.removeItem('hu_uye'); S.c1 = S.c2 = false; location.replace('#/giris'); }
   });
-  app.addEventListener('change', function (e) { var k = e.target.dataset.flip; if (k) { S[k] = e.target.checked; rerender(); } });
+  app.addEventListener('change', function (e) { var k = e.target.dataset.flip; if (k) { S[k] = e.target.checked; rerender(); } var c = e.target.dataset.ihc; if (c) { var q = c.split(':'); S.ihu[+q[0]][q[1]] = e.target.checked; rerender(); } });
+  app.addEventListener('input', function (e) { var v = e.target.dataset.ihv; if (v) { var q = v.split(':'); S.ihu[+q[0]][q[1]] = e.target.value; } });
   window.addEventListener('hashchange', render);
   render();
 })();
