@@ -11,6 +11,8 @@
 <meta content="Aynı çatı, ortak bağ. İbn Haldun Üniversitesi mezunlarının ve mensuplarının derneği." property="og:description"/>
 <meta content="img/iftar-salon.jpg" property="og:image"/>
 <meta content="#001E60" name="theme-color"/>
+<link href="https://haldunider.org/en/" hreflang="en" rel="alternate"/>
+<link href="https://haldunider.org/" hreflang="tr" rel="alternate"/>
 <link href="img/favicon.png" rel="icon"/>
 <link href="img/apple-touch.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -50,7 +52,11 @@ img{display:block;max-width:100%}figure{margin:0}
 <style>
 .serit{height:6px;background:var(--bor)}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--cz);padding-top:env(safe-area-inset-top)}
-header .ic{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+header .ic{display:flex;align-items:center;gap:12px;min-height:76px}
+.marka{margin-right:auto}
+.dil{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--cz);color:var(--lac);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em;order:3}
+.dil:hover{border-color:var(--lac)}
+.menu-btn{order:4}
 .marka{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marka img{width:48px;height:48px}
 .marka b{display:block;color:var(--lac);font-size:22px;font-weight:700;letter-spacing:.02em;line-height:1}
@@ -75,6 +81,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <header>
 <div class="ic">
 <a aria-label="HALDUNİDER anasayfa" class="marka" href="#anasayfa"><img alt="" src="img/amblem.png"/><span><b>HALDUNİDER</b><small>İBN HALDUN ÜNİVERSİTESİ MEZUNLARI VE MENSUPLARI DERNEĞİ</small></span></a>
+<a aria-label="English" class="dil" href="en/" hreflang="en" lang="en">EN</a>
 <button aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç" class="menu-btn" id="menu-btn"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
 <nav aria-label="Ana menü" id="menu">
 <ul>
