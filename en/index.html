@@ -508,11 +508,13 @@ footer .alt{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;displa
   const sayfalar=[...document.querySelectorAll('[data-sayfa]')];
   const linkler=[...document.querySelectorAll('nav a')];
   const menu=document.getElementById('menu'),btn=document.getElementById('menu-btn');
+  const dil=document.querySelector('a.dil'),dilAdres=dil?dil.getAttribute('href'):null;
   function goster(){
     let ad=(location.hash||'#anasayfa').slice(1);
     const hedef=document.getElementById(ad);
     if(!hedef||!hedef.hasAttribute('data-sayfa')) ad='anasayfa';
     sayfalar.forEach(s=>{s.hidden=s.id!==ad});
+    if(dil) dil.setAttribute('href',dilAdres+(ad==='anasayfa'?'':'#'+ad));
     linkler.forEach(a=>a.getAttribute('href')==='#'+ad?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     menu.classList.remove('acik');btn.setAttribute('aria-expanded','false');
     window.scrollTo(0,0);
