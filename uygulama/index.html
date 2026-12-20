@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#001E60">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HALDUNİDER">
+<title>HALDUNİDER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#001E60;--bor:#9D2235;--bor2:#82192A;--alt:#A07E2C;--alt2:#C9B27A;--kag:#F6F3EC;--ink:#13203F;--sol:#4B5672;--cz:#DDD8CC;--cz2:#EDE9DF;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1430}
+body{font-family:"EB Garamond",Garamond,"Times New Roman",serif;color:var(--ink);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+#app{max-width:440px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:var(--kag);position:relative;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--bor)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pad{padding:0 20px}
+.top{padding-top:calc(var(--top) + 14px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;font-size:19px;font-weight:600;text-decoration:none;border:0;width:100%}
+.btn:active{transform:scale(.985)}
+.p{background:var(--bor);color:#fff}.p:active{background:var(--bor2)}
+.s{background:#fff;color:var(--lac);border:1px solid var(--cz)}
+.w{background:#fff;color:#0b0b0b}
+.o{background:none;border:1px solid rgba(255,255,255,.45);color:#fff}
+.dis{background:var(--cz);color:var(--sol)}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;margin-left:-10px}
+.h1{margin:0;font-size:30px;line-height:1.15;color:var(--lac);font-weight:600}
+.line{width:40px;height:1px;background:var(--alt);margin:14px 0 0}
+.card{background:#fff;border:1px solid var(--cz);border-radius:14px}
+.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sol);font-weight:600}
+.muted{color:var(--sol)}
+.pill{font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--cz);background:#fff;color:var(--ink);white-space:nowrap}
+.pill.on{background:var(--lac);border-color:var(--lac);color:#fff}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:15px;color:var(--sol)}
+.f input,.f select,.f textarea{font-family:inherit;font-size:17px;color:var(--ink);min-height:48px;padding:10px 14px;border:1px solid var(--cz);border-radius:10px;background:#fff;width:100%;-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--lac);border-color:var(--lac)}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4;min-height:44px}
+.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--bor);flex:none}
+.tabbar{display:flex;background:#fff;border-top:1px solid var(--cz);padding:4px 8px calc(var(--bot) + 6px)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:13px;color:var(--sol);text-decoration:none;min-height:52px;background:none;border:0}
+.tab.on{color:var(--bor)}
+.seg{flex:1;font-size:16px;min-height:40px;border:0;border-radius:8px;background:none;color:var(--sol)}
+.seg.on{background:#fff;color:var(--lac);font-weight:600;box-shadow:0 1px 2px rgba(0,30,96,.12)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--cz2);min-height:64px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--ink);font-size:16px}
+.row:last-child{border-bottom:0}
+.av{border-radius:50%;background:var(--lac);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border-bottom:1px solid var(--cz2);font-size:17px;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);text-align:left}
+.r:last-child{border-bottom:0}
+.sw{width:50px;height:30px;border-radius:15px;border:0;background:var(--cz);position:relative;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.sw.on{background:var(--lac)}.sw.on::after{left:23px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px}
+.mini{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bor);color:var(--bor);font-size:16px;font-weight:600;background:#fff}
+.star{fill:none;stroke:var(--alt)}
+.fade{animation:fd .18s ease-out}
+@keyframes fd{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.sw::after{transition:none}}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var S = {
+    lang: 'tr', c1: false, c2: false, role: 'Mezun', level: 'Yüksek Lisans', view: 'list', region: 'Tümü',
+    tab: 'people', city: 'Tümü', aim: 'Eğitim', sent: false,
+    prefs: { tel: false, mail: true, meet: true, push: true }
+  };
+  var app = document.getElementById('app');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function go(r) { location.hash = '#/' + r; }
+  function route() { return (location.hash.replace(/^#\/?/, '') || (localStorage.getItem('hu_uye') ? 'ana' : 'giris')); }
+
+  var I = {
+    back: function (c) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'; },
+    home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    globe: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+    pin: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    user: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+    chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B5672" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+    star: function (sz, sw, col) { return '<svg viewBox="0 0 40 40" width="' + sz + '" height="' + sz + '" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="none" stroke="' + col + '" stroke-width="' + sw + '"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="' + col + '" stroke-width="' + sw + '" transform="rotate(45 20 20)"/></svg>'; }
+  };
+
+  function backBar(to, step, light) {
+    return '<div class="pad top" style="display:flex;align-items:center;gap:8px"><button class="back" data-go="' + to + '" aria-label="Geri">' + I.back(light ? '#fff' : '#001E60') + '</button>' + (step ? '<span class="muted" style="font-size:15px">' + step + '</span>' : '') + '</div>';
+  }
+  function tabbar(on) {
+    var t = [['ana', 'Ana Sayfa', I.home], ['rehber', 'Rehber', I.globe], ['ulke', 'Öneriler', I.pin], ['profilim', 'Profilim', I.user]];
+    return '<nav class="tabbar">' + t.map(function (x) { return '<button class="tab' + (x[0] === on ? ' on' : '') + '" data-go="' + x[0] + '">' + x[2] + x[1] + '</button>'; }).join('') + '</nav>';
+  }
+  function pills(list, key, cls) {
+    return list.map(function (x) { return '<button class="' + (cls || 'pill') + (S[key] === x ? ' on' : '') + '" data-set="' + key + '" data-val="' + esc(x) + '">' + esc(x) + '</button>'; }).join('');
+  }
+
+  var V = {};
+  V.giris = function () {
+    var tr = S.lang === 'tr';
+    var T = tr ? ['İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği', 'Aynı Çatı, Ortak Bağ', 'Apple ile Giriş Yap', 'Google ile Giriş Yap', 'E-posta ile Devam Et', 'İlk girişinizde üyelik başvurunuz başlar ve ekibimizin onayından sonra rehber açılır.']
+      : ['Ibn Haldun University Alumni and Members Association', 'One Roof, A Shared Bond', 'Sign in with Apple', 'Sign in with Google', 'Continue with Email', 'Your first sign-in starts your membership request. The directory opens once our team approves it.'];
+    var hint = standalone ? '' : '<div style="margin-top:14px;padding:12px 14px;border:1px dashed rgba(201,178,122,.7);border-radius:12px;font-size:15px;line-height:1.4;color:#DDD8CC">' + (tr ? (isIOS ? 'Telefonunuza eklemek için Safari’de Paylaş düğmesine, ardından “Ana Ekrana Ekle”ye dokunun.' : 'Telefonunuza eklemek için tarayıcı menüsünden “Ana ekrana ekle”yi seçin.') : (isIOS ? 'To install, tap Share in Safari, then “Add to Home Screen”.' : 'To install, choose “Add to Home screen” from the browser menu.')) + '</div>';
+    return '<div class="scroll" style="background:#001E60;color:#fff;position:relative;display:flex;flex-direction:column;padding:calc(var(--top) + 16px) 28px calc(var(--bot) + 28px)">' +
+      '<div aria-hidden="true" style="position:absolute;right:-300px;top:250px;width:520px;height:520px;opacity:.3"><svg viewBox="0 0 200 200" width="520" height="520"><rect x="45" y="45" width="110" height="110" fill="none" stroke="#A07E2C" stroke-width=".8"/><rect x="45" y="45" width="110" height="110" fill="none" stroke="#A07E2C" stroke-width=".8" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40" fill="none" stroke="#A07E2C" stroke-width=".5"/></svg></div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:6px;position:relative">' +
+      ['tr', 'en'].map(function (l) { return '<button data-set="lang" data-val="' + l + '" style="min-width:44px;min-height:36px;border-radius:18px;font-size:15px;border:1px solid ' + (S.lang === l ? '#fff' : 'rgba(255,255,255,.35)') + ';background:' + (S.lang === l ? '#fff' : 'none') + ';color:' + (S.lang === l ? '#001E60' : '#fff') + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
+      '<div style="position:relative;margin-top:12vh;display:flex;flex-direction:column;gap:14px">' + I.star(44, 1.4, '#C9B27A') +
+      '<div style="font-size:44px;font-weight:600;letter-spacing:.04em;line-height:1">HALDUNİDER</div>' +
+      '<div style="font-size:18px;line-height:1.35;color:#DDD8CC;max-width:290px">' + T[0] + '</div>' +
+      '<div style="width:48px;height:1px;background:#A07E2C;margin-top:10px"></div>' +
+      '<div style="font-size:26px;font-style:italic;margin-top:4px">' + T[1] + '</div></div>' +
+      '<div style="margin-top:auto;padding-top:40px;position:relative;display:flex;flex-direction:column;gap:12px">' +
+      '<button class="btn w" data-go="riza"><svg width="18" height="20" viewBox="0 0 18 22" aria-hidden="true"><path d="M14.6 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4 5.9 2.4 6.9 1.5 8.4c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.2zM12 4c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z" fill="#0B0B0B"/></svg>' + T[2] + '</button>' +
+      '<button class="btn w" data-go="riza"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z" fill="#4285F4"/><path d="M9 18c2.4 0 4.5-.8 5.9-2.2l-2.9-2.2c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H1v2.3A9 9 0 0 0 9 18z" fill="#34A853"/><path d="M4 10.8a5.4 5.4 0 0 1 0-3.5V5H1a9 9 0 0 0 0 8.1l3-2.3z" fill="#FBBC05"/><path d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 1 5l3 2.3c.7-2.1 2.7-3.7 5-3.7z" fill="#EA4335"/></svg>' + T[3] + '</button>' +
+      '<button class="btn o" data-go="riza">' + T[4] + '</button>' +
+      '<p style="margin:8px 0 0;font-size:15px;line-height:1.45;color:#DDD8CC;text-align:center">' + T[5] + '</p>' + hint +
+      '<p style="margin:10px 0 0;font-size:13px;color:#C9B27A;text-align:center;font-style:italic">' + (tr ? 'Prototip, bütün bilgiler örnek veridir.' : 'Prototype with sample data.') + '</p></div></div>';
+  };
+  V.riza = function () {
+    var ok = S.c1 && S.c2;
+    function sec(h, t) { return '<p style="font-size:17px;font-weight:700;color:#001E60;margin:0 0 2px">' + h + '</p><p style="font-size:16px;line-height:1.45;margin:0 0 14px">' + t + '</p>'; }
+    return backBar('giris', 'Adım 1 / 3') + '<div class="pad" style="padding-top:6px"><h1 class="h1">Aydınlatma Metni ve Açık Rıza</h1><div class="line"></div></div>' +
+      '<div class="scroll card" style="margin:16px 16px 0;padding:18px 18px 4px;flex:1">' +
+      '<p style="font-size:16px;line-height:1.45;margin:0 0 14px">HALDUNİDER, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu olarak profilinizdeki bilgileri aşağıdaki amaçlarla işler.</p>' +
+      sec('Hangi Bilgiler', 'Adınız, iletişim bilgileriniz, eğitim ve iş bilgileriniz, yaşadığınız ülke ve şehir.') +
+      sec('Ne İçin', 'Mezun rehberini oluşturmak, derneğin size ulaşabilmesi ve ülke, sektör gibi başlıklarda kişi adı içermeyen istatistikler hazırlamak.') +
+      sec('Kimler Görür', 'Profiliniz yalnızca onaylı üyelere görünür. Telefon ve e-posta adresinizi paylaşıp paylaşmamaya siz karar verirsiniz.') +
+      sec('Nerede Saklanır', 'Veriler Avrupa Birliği’ndeki sunucularda tutulur.') +
+      sec('Haklarınız', 'Bilgilerinizi istediğiniz zaman görebilir, düzeltebilir ya da hesabınızı silerek tamamını kaldırabilirsiniz.') +
+      '<p style="font-size:14px;color:#4B5672;font-style:italic;margin:0 0 14px">Taslak metindir, son hali hukuk danışmanının onayıyla yayımlanacaktır.</p></div>' +
+      '<div class="pad" style="padding-top:16px;padding-bottom:calc(var(--bot) + 20px);display:flex;flex-direction:column;gap:10px">' +
+      '<label class="ck"><input type="checkbox" data-flip="c1"' + (S.c1 ? ' checked' : '') + '><span>Aydınlatma Metni’ni okudum.</span></label>' +
+      '<label class="ck"><input type="checkbox" data-flip="c2"' + (S.c2 ? ' checked' : '') + '><span>Bilgilerimin rehberde onaylı üyelere gösterilmesine ve dernek istatistiklerinde kullanılmasına açık rıza veriyorum.</span></label>' +
+      '<button class="btn ' + (ok ? 'p' : 'dis') + '" ' + (ok ? 'data-go="profil-olustur"' : 'disabled') + ' style="margin-top:6px">Onayla ve Devam Et</button></div>';
+  };
+  V['profil-olustur'] = function () {
+    function f(l, ph, im) { return '<label class="f">' + l + '<input placeholder="' + ph + '"' + (im ? ' inputmode="numeric"' : '') + '></label>'; }
+    return backBar('riza', 'Adım 2 / 3') + '<div class="pad" style="padding-top:6px"><h1 class="h1">Profilinizi Oluşturun</h1><p class="muted" style="margin:8px 0 0;font-size:16px;line-height:1.4">Bu bilgiler rehberde sizi bulmak isteyen mezunlara yol gösterir.</p></div>' +
+      '<div class="scroll pad" style="padding-bottom:16px">' +
+      '<div class="lbl" style="margin:22px 0 10px">İHÜ ile Bağınız</div><div style="display:flex;flex-wrap:wrap;gap:8px">' + pills(['Mezun', 'Öğrenci', 'Akademik Personel', 'İdari Personel'], 'role') + '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">' + f('Bölüm', 'Siyaset Bilimi') + f('Mezuniyet Yılı', '2023', 1) + '</div>' +
+      '<div class="lbl" style="margin:10px 0 10px">Şu Anki Eğitiminiz</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">' + pills(['Okumuyorum', 'Lisans', 'Yüksek Lisans', 'Doktora'], 'level') + '</div>' +
+      f('Üniversite', 'Saraybosna Üniversitesi') + f('Program', 'Uluslararası İlişkiler Yüksek Lisansı') +
+      '<div class="lbl" style="margin:22px 0 10px">Çalışma Hayatınız</div>' + f('Kurum', 'Çalıştığınız kurum') +
+      '<label class="f">Sektör<select><option>Seçiniz</option><option>Akademi</option><option>Kamu</option><option>Özel Sektör</option><option>Sivil Toplum</option><option>Medya</option></select></label>' +
+      '<div class="lbl" style="margin:22px 0 10px">Yaşadığınız Yer</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + f('Ülke', 'Bosna-Hersek') + f('Şehir', 'Saraybosna') + '</div></div>' +
+      '<div class="pad" style="padding-top:12px;padding-bottom:calc(var(--bot) + 20px);border-top:1px solid var(--cz)"><button class="btn p" data-go="onay">Başvuruyu Gönder</button></div>';
+  };
+  V.onay = function () {
+    function st(dot, b, s, dim) { return '<div style="display:flex;gap:14px;align-items:flex-start">' + dot + '<div><b style="display:block;font-size:18px;color:' + (dim ? '#4B5672' : '#001E60') + ';font-weight:600">' + b + '</b><span class="muted" style="font-size:15px">' + s + '</span></div></div>'; }
+    return '<div class="scroll pad top" style="display:flex;flex-direction:column;padding-bottom:calc(var(--bot) + 20px)">' +
+      '<div class="muted" style="font-size:15px;padding-top:12px">Adım 3 / 3</div>' +
+      '<div style="margin-top:8vh;display:flex;flex-direction:column;gap:14px">' + I.star(52, 1.2, '#A07E2C') +
+      '<h1 class="h1" style="font-size:34px">Başvurunuz Alındı</h1><p style="margin:0;font-size:18px;line-height:1.45">Üye İlişkileri Komisyonu bilgilerinizi kontrol ettikten sonra rehber ve öneriler sizin için açılacak. Onay verildiğinde bildirim alacaksınız.</p></div>' +
+      '<div class="card" style="margin-top:30px;display:flex;flex-direction:column;gap:20px;padding:22px 20px">' +
+      st('<div style="width:28px;height:28px;border-radius:14px;background:#001E60;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>', 'Başvuru Gönderildi', 'Az önce') +
+      st('<div style="width:28px;height:28px;border-radius:14px;border:2px solid #9D2235;display:flex;align-items:center;justify-content:center;flex:none"><div style="width:10px;height:10px;border-radius:5px;background:#9D2235"></div></div>', 'İnceleniyor', 'Genellikle birkaç iş günü sürer.') +
+      st('<div style="width:28px;height:28px;border-radius:14px;border:2px solid #DDD8CC;flex:none"></div>', 'Rehber Açılır', 'Mezunları ülke ve şehre göre görebilirsiniz.', 1) + '</div>' +
+      '<p class="muted" style="margin:22px 0 20px;font-size:16px;line-height:1.45">Prototipte onay adımını atlayıp uygulamanın içini gezebilirsiniz.</p>' +
+      '<button class="btn p" data-act="uye" style="margin-top:auto">Uygulamaya Geç</button></div>';
+  };
+  V.ana = function () {
+    var news = [
+      ['Dernek', '18 Aralık', 'Coffee Talks Ocak Buluşması', 'Ocak ayındaki konuğumuz kamu diplomasisi alanında çalışan bir mezunumuz. Kayıtlar yakında açılacak.'],
+      ['Üniversite', '15 Aralık', 'Lisansüstü Başvuru Takvimi Açıklandı', 'Bahar dönemi yüksek lisans ve doktora başvuruları ocak ayının ilk haftasında başlıyor.'],
+      ['Dernek', '9 Aralık', 'Saraybosna Mezun Buluşması', 'Balkanlar’daki mezunlarımızla ilk buluşmayı Saraybosna’da yaptık. Fotoğraflar web sitemizde.']
+    ];
+    var soon = ['Etkinlik Takvimi', 'Kariyer İlanları', 'Mentor Eşleştirme', 'Dijital Üyelik Kartı', 'Aidat ve Bağış'];
+    return '<div class="scroll pad top" style="padding-bottom:20px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="muted" style="font-size:15px">Hoş Geldiniz</div><div style="font-size:28px;font-weight:600;color:#001E60;letter-spacing:.03em">HALDUNİDER</div></div>' +
+      '<span aria-label="Bildirimler" style="width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #DDD8CC;display:flex;align-items:center;justify-content:center;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001E60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#9D2235"></span></span></div>' +
+      '<div style="margin-top:18px;background:#001E60;color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px"><div style="font-size:20px;font-weight:600">Profilinizi Güncelleme Zamanı</div><div style="font-size:16px;line-height:1.4;color:#DDD8CC">Bilgilerinizi son güncellemenizin üzerinden 6 ay geçti. Yeni bir işe başladıysanız ya da şehir değiştirdiyseniz rehber de bilsin.</div><button data-go="profilim" style="align-self:flex-start;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:#001E60;font-size:17px;font-weight:600;border:0">Profilini Güncelle</button></div>' +
+      '<div style="display:flex;gap:12px;margin-top:14px">' +
+      '<button class="card" data-go="rehber" style="flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;color:#001E60;min-height:104px;text-align:left"><span style="color:#9D2235">' + I.globe + '</span><span style="font-size:18px;font-weight:600;line-height:1.2">Mezun Rehberi</span></button>' +
+      '<button class="card" data-go="ulke" data-tips="1" style="flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;color:#001E60;min-height:104px;text-align:left"><span style="color:#9D2235">' + I.pin + '</span><span style="font-size:18px;font-weight:600;line-height:1.2">Mezunlardan Öneriler</span></button></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px"><div class="lbl">Duyurular</div><div class="muted" style="font-size:13px;font-style:italic">Örnek Veri</div></div>' +
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">' + news.map(function (n) {
+        var d = n[0] === 'Dernek';
+        return '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:' + (d ? '#E8EBF3' : '#F4E6E8') + ';color:' + (d ? '#001E60' : '#82192A') + '">' + n[0] + '</span><span class="muted" style="font-size:14px">' + n[1] + '</span></div><div style="font-size:19px;font-weight:600;color:#001E60;line-height:1.2">' + n[2] + '</div><div class="muted" style="font-size:15px;line-height:1.4">' + n[3] + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="lbl" style="margin-top:26px">Yakında</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">' + soon.map(function (s) { return '<span style="font-size:15px;padding:6px 12px;border-radius:16px;border:1px dashed #A07E2C;color:#4B5672">' + s + '</span>'; }).join('') + '</div></div>' + tabbar('ana');
+  };
+  var C = [
+    ['BA', 'Bosna-Hersek', 'Saraybosna, Mostar, Zenica', 46, 'Balkanlar', 18.4, 43.9],
+    ['XK', 'Kosova', 'Priştine, Prizren', 31, 'Balkanlar', 21, 42.6],
+    ['MK', 'Kuzey Makedonya', 'Üsküp, Kalkandelen', 27, 'Balkanlar', 21.7, 41.4],
+    ['AL', 'Arnavutluk', 'Tiran, İşkodra', 19, 'Balkanlar', 19.8, 40.6],
+    ['RS', 'Sırbistan', 'Belgrad, Yeni Pazar', 12, 'Balkanlar', 20.5, 44.8],
+    ['GB', 'İngiltere', 'Londra, Oxford, Manchester', 24, 'Avrupa', -1.5, 52.5],
+    ['DE', 'Almanya', 'Berlin, Frankfurt', 17, 'Avrupa', 10, 51],
+    ['EG', 'Mısır', 'Kahire, İskenderiye', 21, 'Orta Doğu', 31, 27],
+    ['JO', 'Ürdün', 'Amman', 14, 'Orta Doğu', 36, 31],
+    ['QA', 'Katar', 'Doha', 9, 'Orta Doğu', 51.2, 25.3],
+    ['SO', 'Somali', 'Mogadişu, Hargeisa', 16, 'Afrika', 45.3, 5],
+    ['NG', 'Nijerya', 'Abuja, Lagos', 11, 'Afrika', 8, 9],
+    ['KE', 'Kenya', 'Nairobi', 8, 'Afrika', 37, 0]
+  ];
+  V.rehber = function () {
+    var sel = C.filter(function (c) { return S.region === 'Tümü' || c[4] === S.region; });
+    var tot = sel.reduce(function (s, c) { return s + c[3]; }, 0);
+    var body;
+    if (S.view === 'list') {
+      body = '<div class="card" style="overflow:hidden">' + sel.map(function (c) {
+        return '<button class="row" data-go="ulke"><span class="av" style="width:38px;height:38px;background:#E8EBF3;color:#001E60;font-size:14px;font-weight:700">' + c[0] + '</span><span style="flex:1;min-width:0"><span style="display:block;font-size:18px;font-weight:600;color:#001E60">' + c[1] + '</span><span class="muted" style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c[2] + '</span></span><span style="font-size:16px">' + c[3] + '</span>' + I.chev + '</button>';
+      }).join('') + '</div>';
+    } else {
+      var off = { RS: [1, -6], XK: [1, 0], MK: [1, 6], AL: [-1, 6], BA: [-1, -4] };
+      body = '<div class="card" style="padding:10px"><div role="img" aria-label="Mezunların ülkelere göre dağılımı" style="position:relative;width:100%;aspect-ratio:350/306;background-color:#F3F5FA;background-image:linear-gradient(#D5DBE8 1px,transparent 1px),linear-gradient(90deg,#D5DBE8 1px,transparent 1px);background-size:12.5% 14.3%;overflow:hidden">' +
+        sel.map(function (c) {
+          var x = (c[5] + 20) * 4.375, y = (60 - c[6]) * 4.375, r = 3 + Math.sqrt(c[3]) * 0.6, o = off[c[0]] || [-1, 0], g = r + 4;
+          var L = (x / 350 * 100).toFixed(2) + '%', T = (y / 306 * 100).toFixed(2) + '%';
+          var tf = o[0] > 0 ? 'translate(' + g + 'px,calc(-50% + ' + o[1] + 'px))' : 'translate(calc(-100% - ' + g + 'px),calc(-50% + ' + o[1] + 'px))';
+          return '<span style="position:absolute;left:' + L + ';top:' + T + ';width:' + 2 * r + 'px;height:' + 2 * r + 'px;margin:' + (-r) + 'px 0 0 ' + (-r) + 'px;border-radius:50%;background:#9D2235;border:1.5px solid #fff;opacity:.9"></span><span style="position:absolute;left:' + L + ';top:' + T + ';transform:' + tf + ';font-size:12px;font-weight:600;color:#001E60;white-space:nowrap;line-height:1">' + c[0] + ' ' + c[3] + '</span>';
+        }).join('') + '</div><p class="muted" style="margin:8px 4px 2px;font-size:14px;line-height:1.4">Uygulamada gerçek harita üzerinde çalışacak. Bir noktaya dokununca o ülkenin sayfası açılır.</p></div>' +
+        '<button class="btn s" data-go="ulke" style="margin-top:12px;min-height:48px;font-size:17px">Bosna-Hersek’i Aç</button>';
+    }
+    return '<div class="pad top"><h1 class="h1">Mezun Rehberi</h1>' +
+      '<label style="display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;border:1px solid #DDD8CC;border-radius:12px;padding:0 14px;min-height:48px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B5672" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input aria-label="Ara" placeholder="Ülke, şehir ya da üniversite ara" style="border:0;outline:0;font-family:inherit;font-size:17px;flex:1;background:none;color:#13203F;min-width:0"></label>' +
+      '<div style="display:flex;gap:4px;margin-top:12px;background:#ECE8DE;border-radius:10px;padding:4px"><button class="seg' + (S.view === 'list' ? ' on' : '') + '" data-set="view" data-val="list">Liste</button><button class="seg' + (S.view === 'map' ? ' on' : '') + '" data-set="view" data-val="map">Harita</button></div>' +
+      '<div class="hscroll" style="margin:12px -20px 0;padding:0 20px">' + pills(['Tümü', 'Balkanlar', 'Orta Doğu', 'Afrika', 'Avrupa'], 'region') + '</div>' +
+      '<div class="muted" style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px;min-height:40px"><span>' + tot + ' mezun, ' + sel.length + ' ülke</span><span style="color:#001E60;font-weight:600">Filtrele</span></div></div>' +
+      '<div class="scroll pad" style="padding-bottom:16px">' + body + '<div class="muted" style="font-size:13px;font-style:italic;text-align:center;margin-top:10px">Örnek Veri</div></div>' + tabbar('rehber');
+  };
+  V.ulke = function () {
+    var P = [
+      ['LM', 'Lejla M.', 'Yüksek Lisans', 'İHÜ Siyaset Bilimi, 2022', 'Saraybosna Üniversitesi, Uluslararası İlişkiler', 'Sivil toplum, proje koordinatörü', 'Saraybosna'],
+      ['EH', 'Emir H.', 'Doktora', 'İHÜ Tarih, 2021', 'Saraybosna Üniversitesi, Osmanlı Tarihi', 'Akademi, araştırma görevlisi', 'Saraybosna'],
+      ['AK', 'Amina K.', 'Lisans', 'İHÜ Psikoloji, 2023', 'Eğitimini tamamladı', 'Özel sektör, insan kaynakları uzmanı', 'Mostar'],
+      ['TS', 'Tarık S.', 'Yüksek Lisans', 'İHÜ İktisat, 2022', 'Zenica Üniversitesi, Finans', 'Kamu, kalkınma ajansı', 'Zenica']
+    ].filter(function (p) { return S.city === 'Tümü' || p[6] === S.city; });
+    var tips = [
+      ['Nerede Kalınır', 'Kısa süreliğine geliyorsanız Başçarşı’ya yürüme mesafesindeki pansiyonlar hem uygun hem merkezde. Uzun kalacaksanız Grbavica ve Marijin Dvor semtlerine bakın.', 'Lejla M., İHÜ 2022'],
+      ['Nereye Gidilir', 'Gazi Hüsrev Bey Camii ve medresesini, Latin Köprüsü’nü görün. Akşamüstü Sarı Tabya’dan şehrin manzarası unutulmuyor.', 'Emir H., İHÜ 2021'],
+      ['Kiminle Görüşülür', 'Saraybosna’daki mezunlarımız her ayın ilk cuma günü buluşuyor. Gelmeden önce buluşma isteği gönderirseniz sizi de çağırırız.', 'Lejla M., İHÜ 2022']
+    ];
+    var body = S.tab === 'people' ? P.map(function (p) {
+      return '<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px"><div style="display:flex;gap:12px;align-items:center"><span class="av" style="width:46px;height:46px;font-size:17px">' + p[0] + '</span><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:19px;font-weight:600;color:#001E60">' + p[1] + '</span><span class="tag" style="background:#E8EBF3;color:#001E60">' + p[2] + '</span></div><div class="muted" style="font-size:14px">' + p[3] + '</div></div></div><div style="font-size:16px;line-height:1.4">' + p[4] + '<br><span class="muted">' + p[5] + '</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:15px">' + p[6] + '</span><button class="mini" data-act="bulusma">Buluşma İsteği</button></div></div>';
+    }).join('') : tips.map(function (t) {
+      return '<div style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:18px;height:1px;background:#A07E2C"></span><span class="lbl">' + t[0] + '</span></div><div class="card" style="padding:16px"><p style="margin:0;font-size:17px;line-height:1.5">' + t[1] + '</p><div class="muted" style="margin-top:10px;font-size:14px;font-style:italic">' + t[2] + '</div></div></div>';
+    }).join('') + '<button class="btn p" style="min-height:50px;font-size:18px">Öneri Yaz</button>';
+    return '<div style="background:#001E60;color:#fff;padding:calc(var(--top) + 10px) 16px 14px;position:relative;overflow:hidden"><div aria-hidden="true" style="position:absolute;right:-30px;top:30px;opacity:.5">' + I.star(170, .4, '#A07E2C') + '</div>' +
+      '<button class="back" data-go="rehber" aria-label="Geri" style="margin-left:0;position:relative">' + I.back('#fff') + '</button>' +
+      '<div style="padding:2px 8px 0;position:relative"><h1 style="margin:0;font-size:32px;font-weight:600">Bosna-Hersek</h1><div style="font-size:16px;color:#DDD8CC;margin-top:2px">46 mezun, 3 şehir</div></div>' +
+      '<div class="hscroll" style="padding:12px 8px 2px;position:relative">' + ['Tümü', 'Saraybosna', 'Mostar', 'Zenica'].map(function (c) { var on = S.city === c; return '<button data-set="city" data-val="' + c + '" style="font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;white-space:nowrap;border:1px solid ' + (on ? '#fff' : 'rgba(255,255,255,.35)') + ';background:' + (on ? '#fff' : 'none') + ';color:' + (on ? '#001E60' : '#fff') + '">' + c + '</button>'; }).join('') + '</div></div>' +
+      '<div style="display:flex;background:#fff;border-bottom:1px solid #DDD8CC">' + [['people', 'Mezunlar'], ['tips', 'Mezunlardan Öneriler']].map(function (t) { var on = S.tab === t[0]; return '<button data-set="tab" data-val="' + t[0] + '" style="flex:1;font-size:17px;min-height:48px;border:0;border-bottom:2px solid ' + (on ? '#9D2235' : 'transparent') + ';background:none;color:' + (on ? '#001E60' : '#4B5672') + ';font-weight:' + (on ? 600 : 400) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="scroll" style="padding:14px 16px 20px">' + body + '<div class="muted" style="font-size:13px;font-style:italic;text-align:center;margin-top:14px">Örnek Veri</div></div>' + tabbar('ulke');
+  };
+  V.bulusma = function () {
+    if (S.sent) {
+      return backBar('ulke') + '<div class="scroll pad" style="display:flex;flex-direction:column;gap:14px;padding-top:6vh;padding-bottom:calc(var(--bot) + 20px)">' + I.star(52, 1.2, '#A07E2C') +
+        '<h1 class="h1" style="font-size:32px">İsteğiniz İletildi</h1><p style="margin:0;font-size:18px;line-height:1.45">Lejla yanıt verdiğinde bildirim alacaksınız. Bu sürede Mezunlardan Öneriler bölümüne göz atabilirsiniz.</p>' +
+        '<button class="btn s" data-go="ulke" style="margin-top:auto">Bosna-Hersek’e Dön</button></div>';
+    }
+    return backBar('ulke') + '<div class="scroll pad"><h1 class="h1">Buluşma İsteği</h1>' +
+      '<div class="card" style="display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px"><span class="av" style="width:44px;height:44px;font-size:16px">LM</span><div><div style="font-size:18px;font-weight:600;color:#001E60">Lejla M.</div><div class="muted" style="font-size:14px">Saraybosna, İHÜ Siyaset Bilimi 2022</div></div></div>' +
+      '<div class="muted" style="font-size:15px;margin:20px 0 8px">Ziyaret Amacınız</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">' + pills(['Eğitim', 'İş', 'Gezi', 'Taşınma'], 'aim') + '</div>' +
+      '<label class="f">Ne Zaman Geliyorsunuz?<input placeholder="12 - 19 Şubat 2027"></label><label class="f">Mesajınız<textarea rows="4" placeholder="Kendinizi kısaca tanıtın ve ne konuda konuşmak istediğinizi yazın."></textarea></label>' +
+      '<p class="muted" style="margin:0 0 16px;font-size:15px;line-height:1.45">Lejla isteğinizi kabul ederse iletişim bilgileriniz karşılıklı paylaşılır. Kabul etmezse size bildirim gitmez, isteğiniz bir süre sonra kapanır.</p></div>' +
+      '<div class="pad" style="padding-top:12px;padding-bottom:calc(var(--bot) + 20px)"><button class="btn p" data-act="gonder">İsteği Gönder</button></div>';
+  };
+  V.kilit = function () {
+    var gh = '<div style="height:56px;border-bottom:1px solid #EDE9DF;display:flex;align-items:center;gap:12px;padding:0 14px"><span style="width:36px;height:36px;border-radius:18px;background:#E8EBF3"></span><span style="width:150px;height:12px;border-radius:6px;background:#E8EBF3"></span></div>';
+    return '<div style="flex:1;position:relative;overflow:hidden" class="pad top"><h1 class="h1">Mezun Rehberi</h1><div aria-hidden="true" class="card" style="margin-top:16px;opacity:.45">' + gh + gh + gh + gh + '</div>' +
+      '<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;border-top:1px solid #DDD8CC;box-shadow:0 -8px 24px rgba(0,30,96,.08);padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px">' +
+      '<div style="width:48px;height:48px;border-radius:24px;background:#F4E6E8;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9D2235" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>' +
+      '<h2 style="margin:0;font-size:26px;line-height:1.15;color:#001E60;font-weight:600">Rehberi Görmek İçin Profilinizi Güncelleyin</h2><p style="margin:0;font-size:17px;line-height:1.45">Bilgilerinizi en son 12 ay önce güncellediniz. Rehberin güvenilir kalması için her üyeden yılda bir kez bilgilerini yenilemesini istiyoruz.</p>' +
+      '<button class="btn p" data-go="profilim" style="margin-top:8px">Profilini Güncelle</button><button class="btn s" data-go="rehber">Bilgilerim Aynı, Onaylıyorum</button></div></div>' + tabbar('rehber');
+  };
+  V.profilim = function () {
+    var L = [['tel', 'Telefonumu Göster'], ['mail', 'E-postamı Göster'], ['meet', 'Buluşma İsteklerine Açığım'], ['push', 'Bildirimler']];
+    var soon = [['Aidat ve Bağış', 'Öde düğmesi haldunider.org üzerindeki güvenli ödeme sayfasını açar.'], ['Etkinlik Takvimi', 'Etkinliğe kayıt ve girişte QR kodla katılım.'], ['Kariyer', 'İş ve staj ilanları, CV havuzu.'], ['Mentor Eşleştirme', 'Başvurduğunuz üniversitede okumuş bir mezunla tanışın.'], ['Mezunlardan Haberler', 'Yeni iş, terfi ve yayın haberleri.'], ['Mezun Elçisi', 'Ülke temsilcileri profilde rozetle görünür.'], ['Dijital Üyelik Kartı', 'Kurumsal iş birlikleri ve üyelere özel indirimler.'], ['Mezunların Dünya Haritası', 'Bütün mezunlarımızı tek haritada görün.']];
+    function info(a, b) { return '<div class="r"><span>' + a + '</span><span class="muted" style="text-align:right">' + b + '</span></div>'; }
+    return '<div class="scroll pad top" style="padding-bottom:24px">' +
+      '<div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:64px;height:64px;font-size:24px">AY</span><div><h1 class="h1" style="font-size:28px">Ayşe Y.</h1><div class="muted" style="font-size:16px">Mezun, İHÜ Sosyoloji 2023</div></div></div>' +
+      '<div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px"><div><div class="muted" style="font-size:15px">Son güncelleme</div><div style="font-size:18px;font-weight:600;color:#001E60">20 Haziran 2026</div></div><button data-go="profil-olustur" style="min-height:44px;padding:0 16px;border-radius:10px;background:#9D2235;color:#fff;font-size:17px;font-weight:600;border:0">Güncelle</button></div>' +
+      '<div class="lbl" style="margin:24px 0 10px">Bilgilerim</div><div class="card">' + info('Eğitim', 'Yüksek Lisans') + info('Üniversite', 'Londra Üniversitesi') + info('Program', 'Kalkınma Çalışmaları') + info('Sektör', 'Sivil Toplum') + info('Konum', 'Londra, İngiltere') + '</div>' +
+      '<div class="lbl" style="margin:24px 0 10px">Gizlilik</div><div class="card">' + L.map(function (x) { var on = S.prefs[x[0]]; return '<div class="r"><span>' + x[1] + '</span><button class="sw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" aria-label="' + x[1] + '" data-pref="' + x[0] + '"></button></div>'; }).join('') + '</div>' +
+      '<p class="muted" style="margin:8px 4px 0;font-size:14px">Profiliniz yalnızca onaylı üyelere görünür.</p>' +
+      '<div class="lbl" style="margin:24px 0 10px">Yakında</div><div class="card">' + soon.map(function (s, i) { return '<div style="padding:12px 16px;' + (i < soon.length - 1 ? 'border-bottom:1px solid #EDE9DF' : '') + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:17px;font-weight:600;color:#001E60">' + s[0] + '</span><span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#4B5672;border:1px dashed #A07E2C;border-radius:10px;padding:1px 8px">YAKINDA</span></div><div class="muted" style="font-size:15px;line-height:1.4;margin-top:2px">' + s[1] + '</div></div>'; }).join('') + '</div>' +
+      '<div class="lbl" style="margin:24px 0 10px">Prototip</div><div class="card"><button class="r" data-go="kilit">12 Ay Kilidini Göster<span>' + I.chev + '</span></button><button class="r" data-act="cikis">Çıkış Yap</button><button class="r" data-act="cikis" style="color:#9D2235">Hesabımı ve Bilgilerimi Sil</button></div></div>' + tabbar('profilim');
+  };
+
+  function render() {
+    var r = route();
+    if (!V[r]) r = 'giris';
+    app.innerHTML = '<div class="fade" style="flex:1;display:flex;flex-direction:column;min-height:0">' + V[r]() + '</div>';
+    document.documentElement.lang = r === 'giris' ? S.lang : 'tr';
+  }
+  function rerender() { var sc = app.querySelectorAll('.scroll'), pos = [].map.call(sc, function (e) { return e.scrollTop; }); render(); var f = app.firstChild; if (f) f.classList.remove('fade'); [].forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (pos[i]) e.scrollTop = pos[i]; }); }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go],[data-set],[data-act],[data-pref]');
+    if (!t) return;
+    if (t.dataset.tips) S.tab = 'tips';
+    if (t.dataset.go) { if (t.dataset.go === 'ulke' && !t.dataset.tips && route() !== 'ulke' && route() !== 'bulusma') S.tab = 'people'; if (t.dataset.go === 'bulusma') S.sent = false; go(t.dataset.go); return; }
+    if (t.dataset.set) { S[t.dataset.set] = t.dataset.val; rerender(); return; }
+    if (t.dataset.pref) { S.prefs[t.dataset.pref] = !S.prefs[t.dataset.pref]; rerender(); return; }
+    var a = t.dataset.act;
+    if (a === 'uye') { localStorage.setItem('hu_uye', '1'); location.replace('#/ana'); }
+    if (a === 'bulusma') { S.sent = false; go('bulusma'); }
+    if (a === 'gonder') { S.sent = true; rerender(); }
+    if (a === 'cikis') { localStorage.removeItem('hu_uye'); S.c1 = S.c2 = false; location.replace('#/giris'); }
+  });
+  app.addEventListener('change', function (e) { var k = e.target.dataset.flip; if (k) { S[k] = e.target.checked; rerender(); } });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>

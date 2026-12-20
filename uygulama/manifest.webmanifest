@@ -1,0 +1,16 @@
+{
+  "name": "HALDUNİDER",
+  "short_name": "HALDUNİDER",
+  "description": "İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği uygulama prototipi",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#001E60",
+  "theme_color": "#001E60",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
