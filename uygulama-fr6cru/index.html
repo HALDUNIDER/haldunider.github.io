@@ -81,6 +81,8 @@ a{color:var(--bor)}
     ihu: [{ lvl: 'Lisans', prog: 'Siyaset Bilimi', ek: 'ÇAP', ekp: 'Tarih', yil: '2021', devam: false }, { lvl: 'Yüksek Lisans', prog: 'Medeniyet Araştırmaları', ek: 'Yok', ekp: '', yil: '2023', devam: false }]
   };
   var app = document.getElementById('app');
+  var qlang = (location.search.match(/lang=(tr|en)/) || [])[1];
+  S.lang = qlang || localStorage.getItem('hu_lang') || 'tr';
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
@@ -98,6 +100,102 @@ a{color:var(--bor)}
     star: function (sz, sw, col) { return '<svg viewBox="0 0 40 40" width="' + sz + '" height="' + sz + '" aria-hidden="true"><rect x="9" y="9" width="22" height="22" fill="none" stroke="' + col + '" stroke-width="' + sw + '"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="' + col + '" stroke-width="' + sw + '" transform="rotate(45 20 20)"/></svg>'; }
   };
 
+  var EN = {
+    'Adım 1 / 3': 'Step 1 of 3', 'Adım 2 / 3': 'Step 2 of 3', 'Adım 3 / 3': 'Step 3 of 3',
+    'Aydınlatma Metni ve Açık Rıza': 'Privacy Notice and Consent',
+    'HALDUNİDER, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu olarak profilinizdeki bilgileri aşağıdaki amaçlarla işler.': 'As data controller under Turkish Personal Data Protection Law No. 6698, HALDUNİDER processes the information in your profile for the purposes below.',
+    'Hangi Bilgiler': 'What We Collect', 'Adınız, iletişim bilgileriniz, eğitim ve iş bilgileriniz, yaşadığınız ülke ve şehir.': 'Your name, contact details, education and work, and the country and city you live in.',
+    'Ne İçin': 'Why', 'Mezun rehberini oluşturmak, derneğin size ulaşabilmesi ve ülke, sektör gibi başlıklarda kişi adı içermeyen istatistikler hazırlamak.': 'To build the alumni directory, to let the association reach you, and to prepare anonymous statistics by country, sector and similar categories.',
+    'Kimler Görür': 'Who Can See It', 'Profiliniz yalnızca onaylı üyelere görünür. Telefon ve e-posta adresinizi paylaşıp paylaşmamaya siz karar verirsiniz.': 'Your profile is visible only to approved members. You decide whether to share your phone number and email.',
+    'Nerede Saklanır': 'Where It Is Stored', 'Veriler Avrupa Birliği’ndeki sunucularda tutulur.': 'Data is kept on servers in the European Union.',
+    'Haklarınız': 'Your Rights', 'Bilgilerinizi istediğiniz zaman görebilir, düzeltebilir ya da hesabınızı silerek tamamını kaldırabilirsiniz.': 'You can view or correct your information at any time, or delete your account to remove all of it.',
+    'Taslak metindir, son hali hukuk danışmanının onayıyla yayımlanacaktır.': 'Draft text. The final version will be published after legal review.',
+    'Aydınlatma Metni’ni okudum.': 'I have read the Privacy Notice.',
+    'Bilgilerimin rehberde onaylı üyelere gösterilmesine ve dernek istatistiklerinde kullanılmasına açık rıza veriyorum.': 'I consent to my information being shown to approved members in the directory and used in the association’s statistics.',
+    'Onayla ve Devam Et': 'Agree and Continue',
+    'Profilinizi Oluşturun': 'Create Your Profile', 'Bu bilgiler rehberde sizi bulmak isteyen mezunlara yol gösterir.': 'This helps fellow alumni find you in the directory.',
+    'İHÜ ile Bağınız': 'Your Connection to IHU', 'Mezun': 'Alumni', 'Öğrenci': 'Student', 'Akademik Personel': 'Academic Staff', 'İdari Personel': 'Administrative Staff',
+    'İHÜ’deki Eğitiminiz': 'Your Studies at IHU', 'İHÜ’de hem lisans hem lisansüstü okuduysanız her birini ayrı ekleyin.': 'If you studied at both undergraduate and graduate level at IHU, add each one separately.',
+    '1. Program': 'Program 1', '2. Program': 'Program 2', '3. Program': 'Program 3', '4. Program': 'Program 4', 'Kaldır': 'Remove',
+    'Lisans': 'Bachelor’s', 'Yüksek Lisans': 'Master’s', 'Doktora': 'PhD', 'Okumuyorum': 'Not Studying',
+    'Bölüm ya da Program': 'Department or Program', 'Çift Anadal ya da Yandal': 'Double Major or Minor', 'Yok': 'None', 'ÇAP': 'Double Major', 'Yandal': 'Minor',
+    'ÇAP Programı': 'Double Major Program', 'Yandal Programı': 'Minor Program', 'Mezuniyet Yılı': 'Graduation Year', 'Devam ediyor': 'In progress',
+    '+ Başka Bir İHÜ Programı Ekle': '+ Add Another IHU Program', 'Şu Anki Durumunuz': 'Your Current Status', 'İkisi birden de olabilir.': 'You can choose both.',
+    'Okuyorum': 'Studying', 'Çalışıyorum': 'Working', '✓ Okuyorum': '✓ Studying', '✓ Çalışıyorum': '✓ Working', 'Eğitim': 'Education', 'İş': 'Work',
+    'Üniversite': 'University', 'Program': 'Program', 'Kurum': 'Organization', 'Unvan': 'Title', 'Sektör': 'Sector', 'Seçiniz': 'Select',
+    'Akademi': 'Academia', 'Kamu': 'Public Sector', 'Özel Sektör': 'Private Sector', 'Sivil Toplum': 'Civil Society', 'Medya': 'Media',
+    'Yaşadığınız Yer': 'Where You Live', 'Ülke': 'Country', 'Şehir': 'City', 'Başvuruyu Gönder': 'Submit Application',
+    'Başvurunuz Alındı': 'Application Received', 'Üye İlişkileri Komisyonu bilgilerinizi kontrol ettikten sonra rehber ve öneriler sizin için açılacak. Onay verildiğinde bildirim alacaksınız.': 'Once the Member Relations Committee reviews your details, the directory and recommendations will open for you. You will be notified when you are approved.',
+    'Başvuru Gönderildi': 'Application Sent', 'Az önce': 'Just now', 'İnceleniyor': 'Under Review', 'Genellikle birkaç iş günü sürer.': 'This usually takes a few business days.',
+    'Rehber Açılır': 'Directory Opens', 'Mezunları ülke ve şehre göre görebilirsiniz.': 'You can browse alumni by country and city.',
+    'Prototipte onay adımını atlayıp uygulamanın içini gezebilirsiniz.': 'In this prototype you can skip approval and explore the app.', 'Uygulamaya Geç': 'Enter the App',
+    'Aynı Çatı, Ortak Bağ': 'One Roof, A Shared Bond', 'Profilinizi Güncelleme Zamanı': 'Time to Update Your Profile',
+    'Bilgilerinizi son güncellemenizin üzerinden 6 ay geçti. Yeni bir işe başladıysanız ya da şehir değiştirdiyseniz rehber de bilsin.': 'It has been six months since your last update. If you have started a new job or moved, let the directory know.',
+    'Profilini Güncelle': 'Update Your Profile', 'Mezun Rehberi': 'Alumni Directory', 'Mezunlardan Öneriler': 'Tips from Alumni', 'Duyurular': 'Announcements', 'Örnek Veri': 'Sample Data',
+    'Dernek': 'Association', 'Coffee Talks Ocak Buluşması': 'Coffee Talks January Meetup',
+    'Ocak ayındaki konuğumuz kamu diplomasisi alanında çalışan bir mezunumuz. Kayıtlar yakında açılacak.': 'Our January guest is an alumnus working in public diplomacy. Registration opens soon.',
+    'Lisansüstü Başvuru Takvimi Açıklandı': 'Graduate Application Calendar Announced', 'Bahar dönemi yüksek lisans ve doktora başvuruları ocak ayının ilk haftasında başlıyor.': 'Spring master’s and PhD applications open in the first week of January.',
+    'Saraybosna Mezun Buluşması': 'Sarajevo Alumni Meetup', 'Balkanlar’daki mezunlarımızla ilk buluşmayı Saraybosna’da yaptık. Fotoğraflar web sitemizde.': 'We held our first meetup with alumni in the Balkans in Sarajevo. Photos are on our website.',
+    '18 Aralık': '18 December', '15 Aralık': '15 December', '9 Aralık': '9 December',
+    'Yakında': 'Coming Soon', 'YAKINDA': 'SOON', 'Etkinlik Takvimi': 'Event Calendar', 'Kariyer İlanları': 'Career Listings', 'Mentor Eşleştirme': 'Mentor Matching', 'Dijital Üyelik Kartı': 'Digital Membership Card', 'Aidat ve Bağış': 'Dues and Donations',
+    'Ana Sayfa': 'Home', 'Rehber': 'Directory', 'Öneriler': 'Tips', 'Profilim': 'Profile',
+    'Liste': 'List', 'Harita': 'Map', 'Tümü': 'All', 'Balkanlar': 'Balkans', 'Orta Doğu': 'Middle East', 'Afrika': 'Africa', 'Avrupa': 'Europe', 'Filtrele': 'Filter',
+    'Bosna-Hersek': 'Bosnia and Herzegovina', 'Kosova': 'Kosovo', 'Kuzey Makedonya': 'North Macedonia', 'Arnavutluk': 'Albania', 'Sırbistan': 'Serbia', 'İngiltere': 'United Kingdom', 'Almanya': 'Germany', 'Mısır': 'Egypt', 'Ürdün': 'Jordan', 'Katar': 'Qatar', 'Somali': 'Somalia', 'Nijerya': 'Nigeria', 'Kenya': 'Kenya',
+    'Saraybosna, Mostar, Zenica': 'Sarajevo, Mostar, Zenica', 'Priştine, Prizren': 'Pristina, Prizren', 'Üsküp, Kalkandelen': 'Skopje, Tetovo', 'Tiran, İşkodra': 'Tirana, Shkodër', 'Belgrad, Yeni Pazar': 'Belgrade, Novi Pazar', 'Londra, Oxford, Manchester': 'London, Oxford, Manchester', 'Kahire, İskenderiye': 'Cairo, Alexandria', 'Mogadişu, Hargeisa': 'Mogadishu, Hargeisa',
+    'Uygulamada gerçek harita üzerinde çalışacak. Bir noktaya dokununca o ülkenin sayfası açılır.': 'In the app this will be a real map. Tap a point to open that country’s page.',
+    'Bosna-Hersek’i Aç': 'Open Bosnia and Herzegovina', 'Mezunlar': 'Alumni', 'Saraybosna': 'Sarajevo', 'Mostar': 'Mostar', 'Zenica': 'Zenica',
+    'İHÜ Siyaset Bilimi ve Tarih (ÇAP), 2020. İHÜ Yüksek Lisans, 2022': 'IHU Political Science and History (double major), 2020. IHU Master’s, 2022',
+    'İHÜ Tarih, 2021': 'IHU History, 2021', 'İHÜ Psikoloji, İşletme yandalı, 2023': 'IHU Psychology, Business minor, 2023', 'İHÜ İktisat, 2022': 'IHU Economics, 2022',
+    'Saraybosna Üniversitesi, Uluslararası İlişkiler': 'University of Sarajevo, International Relations', 'Sivil toplum, proje koordinatörü': 'Civil society, project coordinator',
+    'Saraybosna Üniversitesi, Osmanlı Tarihi': 'University of Sarajevo, Ottoman History', 'Akademi, araştırma görevlisi': 'Academia, research assistant',
+    'Eğitimini tamamladı': 'Completed studies', 'Özel sektör, insan kaynakları uzmanı': 'Private sector, HR specialist', 'Zenica Üniversitesi, Finans': 'University of Zenica, Finance', 'Kamu, kalkınma ajansı': 'Public sector, development agency',
+    'Buluşma İsteği': 'Meeting Request', 'Nerede Kalınır': 'Where to Stay', 'Nereye Gidilir': 'Where to Go', 'Kiminle Görüşülür': 'Who to Meet',
+    'Kısa süreliğine geliyorsanız Başçarşı’ya yürüme mesafesindeki pansiyonlar hem uygun hem merkezde. Uzun kalacaksanız Grbavica ve Marijin Dvor semtlerine bakın.': 'For a short visit, guesthouses within walking distance of Baščaršija are affordable and central. For a longer stay, look at Grbavica and Marijin Dvor.',
+    'Gazi Hüsrev Bey Camii ve medresesini, Latin Köprüsü’nü görün. Akşamüstü Sarı Tabya’dan şehrin manzarası unutulmuyor.': 'See the Gazi Husrev-beg Mosque and madrasa and the Latin Bridge. The evening view from the Yellow Bastion is unforgettable.',
+    'Saraybosna’daki mezunlarımız her ayın ilk cuma günü buluşuyor. Gelmeden önce buluşma isteği gönderirseniz sizi de çağırırız.': 'Our alumni in Sarajevo meet on the first Friday of every month. Send a meeting request before you come and we will invite you.',
+    'Lejla M., İHÜ 2022': 'Lejla M., IHU 2022', 'Emir H., İHÜ 2021': 'Emir H., IHU 2021', 'Öneri Yaz': 'Write a Tip',
+    'Saraybosna, İHÜ Siyaset Bilimi 2022': 'Sarajevo, IHU Political Science 2022', 'Ziyaret Amacınız': 'Purpose of Visit', 'Gezi': 'Travel', 'Taşınma': 'Relocation',
+    'Ne Zaman Geliyorsunuz?': 'When Are You Coming?', 'Mesajınız': 'Your Message',
+    'Lejla isteğinizi kabul ederse iletişim bilgileriniz karşılıklı paylaşılır. Kabul etmezse size bildirim gitmez, isteğiniz bir süre sonra kapanır.': 'If Lejla accepts, you will both see each other’s contact details. If not, you will not be notified and the request will close after a while.',
+    'İsteği Gönder': 'Send Request', 'İsteğiniz İletildi': 'Request Sent', 'Lejla yanıt verdiğinde bildirim alacaksınız. Bu sürede Mezunlardan Öneriler bölümüne göz atabilirsiniz.': 'You will be notified when Lejla replies. Meanwhile, have a look at Tips from Alumni.',
+    'Bosna-Hersek’e Dön': 'Back to Bosnia and Herzegovina', 'Rehberi Görmek İçin Profilinizi Güncelleyin': 'Update Your Profile to See the Directory',
+    'Bilgilerinizi en son 12 ay önce güncellediniz. Rehberin güvenilir kalması için her üyeden yılda bir kez bilgilerini yenilemesini istiyoruz.': 'You last updated your details 12 months ago. To keep the directory reliable, we ask every member to refresh their information once a year.',
+    'Bilgilerim Aynı, Onaylıyorum': 'Nothing Has Changed, Confirm',
+    'Mezun, İHÜ Sosyoloji 2021 ve 2023': 'Alumni, IHU Sociology 2021 and 2023', 'Son güncelleme': 'Last updated', '20 Haziran 2026': '20 June 2026', 'Güncelle': 'Update', 'Bilgilerim': 'My Information',
+    'İHÜ Lisans': 'IHU Bachelor’s', 'Sosyoloji ve Felsefe (ÇAP), 2021': 'Sociology and Philosophy (double major), 2021', 'İHÜ Yüksek Lisans': 'IHU Master’s', 'Sosyoloji, 2023': 'Sociology, 2023',
+    'Şu An': 'Currently', 'Okuyor ve çalışıyor': 'Studying and working', 'Londra Üniversitesi': 'University of London', 'Kalkınma Çalışmaları': 'Development Studies', 'Konum': 'Location', 'Londra, İngiltere': 'London, United Kingdom',
+    'Gizlilik': 'Privacy', 'Telefonumu Göster': 'Show My Phone', 'E-postamı Göster': 'Show My Email', 'Buluşma İsteklerine Açığım': 'Open to Meeting Requests', 'Bildirimler': 'Notifications',
+    'Profiliniz yalnızca onaylı üyelere görünür.': 'Your profile is visible only to approved members.',
+    'Öde düğmesi haldunider.org üzerindeki güvenli ödeme sayfasını açar.': 'The Pay button opens the secure payment page on haldunider.org.', 'Etkinliğe kayıt ve girişte QR kodla katılım.': 'Event registration and QR check-in.',
+    'Kariyer': 'Careers', 'İş ve staj ilanları, CV havuzu.': 'Job and internship listings, CV pool.', 'Başvurduğunuz üniversitede okumuş bir mezunla tanışın.': 'Meet an alumnus who studied at the university you are applying to.',
+    'Mezunlardan Haberler': 'Alumni News', 'Yeni iş, terfi ve yayın haberleri.': 'New jobs, promotions and publications.', 'Mezun Elçisi': 'Alumni Ambassador', 'Ülke temsilcileri profilde rozetle görünür.': 'Country representatives show a badge on their profile.',
+    'Kurumsal iş birlikleri ve üyelere özel indirimler.': 'Corporate partnerships and member discounts.', 'Mezunların Dünya Haritası': 'World Map of Alumni', 'Bütün mezunlarımızı tek haritada görün.': 'See all our alumni on one map.',
+    'Prototip': 'Prototype', '12 Ay Kilidini Göster': 'Show the 12-Month Lock', 'Çıkış Yap': 'Sign Out', 'Hesabımı ve Bilgilerimi Sil': 'Delete My Account and Data',
+    // placeholders and labels
+    'Siyaset Bilimi': 'Political Science', 'Tarih': 'History', 'Medeniyet Araştırmaları': 'Civilization Studies', 'Saraybosna Üniversitesi': 'University of Sarajevo', 'Uluslararası İlişkiler': 'International Relations',
+    'Çalıştığınız kurum': 'Your organization', 'Proje koordinatörü': 'Project coordinator', 'Ülke, şehir ya da üniversite ara': 'Search country, city or university', 'Ara': 'Search', 'Geri': 'Back',
+    '12 - 19 Şubat 2027': '12 - 19 February 2027', 'Kendinizi kısaca tanıtın ve ne konuda konuşmak istediğinizi yazın.': 'Briefly introduce yourself and what you would like to talk about.',
+    'Mezunların ülkelere göre dağılımı': 'Alumni by country', 'HALDUNİDER amblemi': 'HALDUNİDER emblem'
+  };
+  function tr2en(t) {
+    var k = t.trim(); if (!k) return t;
+    if (EN[k]) return t.replace(k, EN[k]);
+    var m = k.match(/^(\d+) mezun, (\d+) ülke$/); if (m) return t.replace(k, m[1] + ' alumni, ' + m[2] + ' countries');
+    m = k.match(/^(\d+) mezun, (\d+) şehir$/); if (m) return t.replace(k, m[1] + ' alumni, ' + m[2] + ' cities');
+    return t;
+  }
+  function translate(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (x) { x.nodeValue = tr2en(x.nodeValue); });
+    [].forEach.call(root.querySelectorAll('[placeholder],[aria-label],[alt]'), function (el) {
+      ['placeholder', 'aria-label', 'alt'].forEach(function (a) { var v = el.getAttribute(a); if (v) el.setAttribute(a, tr2en(v)); });
+    });
+    [].forEach.call(root.querySelectorAll('input[value]'), function (el) { el.value = tr2en(el.value); });
+  }
+  function langToggle(dark) {
+    return '<div style="display:flex;gap:4px;padding:3px;border-radius:20px;background:' + (dark ? 'rgba(255,255,255,.12)' : '#ECE8DE') + '">' + ['tr', 'en'].map(function (l) { var on = S.lang === l; return '<button data-set="lang" data-val="' + l + '" aria-label="' + (l === 'tr' ? 'Türkçe' : 'English') + '" style="min-width:40px;min-height:34px;border-radius:17px;border:0;font-size:14px;font-weight:600;background:' + (on ? (dark ? '#fff' : '#001E60') : 'none') + ';color:' + (on ? (dark ? '#001E60' : '#fff') : (dark ? '#fff' : '#4B5672')) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>';
+  }
   function backBar(to, step, light) {
     return '<div class="pad top" style="display:flex;align-items:center;gap:8px"><button class="back" data-go="' + to + '" aria-label="Geri">' + I.back(light ? '#fff' : '#001E60') + '</button>' + (step ? '<span class="muted" style="font-size:15px">' + step + '</span>' : '') + '</div>';
   }
@@ -119,7 +217,7 @@ a{color:var(--bor)}
       '<div aria-hidden="true" style="position:absolute;right:-300px;top:250px;width:520px;height:520px;opacity:.3"><svg viewBox="0 0 200 200" width="520" height="520"><rect x="45" y="45" width="110" height="110" fill="none" stroke="#A07E2C" stroke-width=".8"/><rect x="45" y="45" width="110" height="110" fill="none" stroke="#A07E2C" stroke-width=".8" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="40" fill="none" stroke="#A07E2C" stroke-width=".5"/></svg></div>' +
       '<div style="display:flex;justify-content:flex-end;gap:6px;position:relative">' +
       ['tr', 'en'].map(function (l) { return '<button data-set="lang" data-val="' + l + '" style="min-width:44px;min-height:36px;border-radius:18px;font-size:15px;border:1px solid ' + (S.lang === l ? '#fff' : 'rgba(255,255,255,.35)') + ';background:' + (S.lang === l ? '#fff' : 'none') + ';color:' + (S.lang === l ? '#001E60' : '#fff') + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
-      '<div style="position:relative;margin-top:12vh;display:flex;flex-direction:column;gap:14px">' + I.star(44, 1.4, '#C9B27A') +
+      '<div style="position:relative;margin-top:9vh;display:flex;flex-direction:column;gap:14px"><img src="amblem-beyaz.png" alt="HALDUNİDER amblemi" width="76" height="76">' +
       '<div style="font-size:44px;font-weight:600;letter-spacing:.04em;line-height:1">HALDUNİDER</div>' +
       '<div style="font-size:18px;line-height:1.35;color:#DDD8CC;max-width:290px">' + T[0] + '</div>' +
       '<div style="width:48px;height:1px;background:#A07E2C;margin-top:10px"></div>' +
@@ -197,8 +295,9 @@ a{color:var(--bor)}
     ];
     var soon = ['Etkinlik Takvimi', 'Kariyer İlanları', 'Mentor Eşleştirme', 'Dijital Üyelik Kartı', 'Aidat ve Bağış'];
     return '<div class="scroll pad top" style="padding-bottom:20px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="muted" style="font-size:15px">Hoş Geldiniz</div><div style="font-size:28px;font-weight:600;color:#001E60;letter-spacing:.03em">HALDUNİDER</div></div>' +
-      '<span aria-label="Bildirimler" style="width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #DDD8CC;display:flex;align-items:center;justify-content:center;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001E60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#9D2235"></span></span></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><img src="amblem.png" alt="HALDUNİDER amblemi" width="52" height="52"><div style="display:flex;align-items:center;gap:10px">' + langToggle(false) +
+      '<span aria-label="Bildirimler" style="width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid #DDD8CC;display:flex;align-items:center;justify-content:center;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#001E60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#9D2235"></span></span></div></div>' +
+      '<h1 style="margin:16px 0 0;font-size:30px;line-height:1.15;color:#001E60;font-weight:600">' + (S.lang === 'tr' ? 'Hoş Geldin, Ayşe' : 'Welcome, Ayşe') + '</h1><div class="muted" style="font-size:16px;margin-top:2px">Aynı Çatı, Ortak Bağ</div>' +
       '<div style="margin-top:18px;background:#001E60;color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px"><div style="font-size:20px;font-weight:600">Profilinizi Güncelleme Zamanı</div><div style="font-size:16px;line-height:1.4;color:#DDD8CC">Bilgilerinizi son güncellemenizin üzerinden 6 ay geçti. Yeni bir işe başladıysanız ya da şehir değiştirdiyseniz rehber de bilsin.</div><button data-go="profilim" style="align-self:flex-start;min-height:44px;padding:0 18px;border-radius:10px;background:#fff;color:#001E60;font-size:17px;font-weight:600;border:0">Profilini Güncelle</button></div>' +
       '<div style="display:flex;gap:12px;margin-top:14px">' +
       '<button class="card" data-go="rehber" style="flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;color:#001E60;min-height:104px;text-align:left"><span style="color:#9D2235">' + I.globe + '</span><span style="font-size:18px;font-weight:600;line-height:1.2">Mezun Rehberi</span></button>' +
@@ -313,8 +412,10 @@ a{color:var(--bor)}
   function render() {
     var r = route();
     if (!V[r]) r = 'giris';
-    app.innerHTML = '<div class="fade" style="flex:1;display:flex;flex-direction:column;min-height:0">' + V[r]() + '</div>';
-    document.documentElement.lang = r === 'giris' ? S.lang : 'tr';
+    var fl = (r === 'giris' || r === 'ana') ? '' : '<div style="position:absolute;top:calc(var(--top) + 18px);right:16px;z-index:5">' + langToggle(r === 'ulke') + '</div>';
+    app.innerHTML = '<div class="fade" style="flex:1;display:flex;flex-direction:column;min-height:0">' + V[r]() + '</div>' + fl;
+    document.documentElement.lang = S.lang;
+    if (S.lang === 'en' && r !== 'giris') translate(app);
   }
   function rerender() { var sc = app.querySelectorAll('.scroll'), pos = [].map.call(sc, function (e) { return e.scrollTop; }); render(); var f = app.firstChild; if (f) f.classList.remove('fade'); [].forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (pos[i]) e.scrollTop = pos[i]; }); }
 
@@ -323,7 +424,7 @@ a{color:var(--bor)}
     if (!t) return;
     if (t.dataset.tips) S.tab = 'tips';
     if (t.dataset.go) { if (t.dataset.go === 'ulke' && !t.dataset.tips && route() !== 'ulke' && route() !== 'bulusma') S.tab = 'people'; if (t.dataset.go === 'bulusma') S.sent = false; go(t.dataset.go); return; }
-    if (t.dataset.set) { S[t.dataset.set] = t.dataset.val; rerender(); return; }
+    if (t.dataset.set) { S[t.dataset.set] = t.dataset.val; if (t.dataset.set === 'lang') localStorage.setItem('hu_lang', t.dataset.val); rerender(); return; }
     if (t.dataset.ih) { var q = t.dataset.ih.split(':'); S.ihu[+q[0]][q[1]] = t.dataset.val; rerender(); return; }
     if (t.dataset.tog) { S[t.dataset.tog] = !S[t.dataset.tog]; rerender(); return; }
     if (t.dataset.pref) { S.prefs[t.dataset.pref] = !S.prefs[t.dataset.pref]; rerender(); return; }
