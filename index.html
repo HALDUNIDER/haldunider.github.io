@@ -120,8 +120,8 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="k-metin">
 <img alt="" src="img/amblem-beyaz.png"/>
 <h1>Aynı Çatı, <em>Ortak Bağ</em></h1>
-<p>İbn Haldun Üniversitesi'nden geçen herkesi, başta mezunlarımız olmak üzere öğrencilerimizi, akademik ve idari mensuplarımızı bir araya getiriyoruz.</p>
-<div class="eylem"><a class="btn" href="#katilin">Bize Katılın</a><a class="btn cizgi" href="#hakkimizda">Bizi Tanıyın</a></div>
+<p>İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği, başta mezunlar olmak üzere üniversitemizin öğrencilerini, akademik ve idari personelini bir araya getirmektedir.</p>
+<div class="eylem"><a class="btn" href="#katilin">Üye Olun</a><a class="btn cizgi" href="#hakkimizda">Hakkımızda</a></div>
 </div>
 <figure class="k-foto"><img alt="2. Geleneksel Mezun İftarı'nda sohbet eden mezunlar" src="img/iftar-salon.jpg"/><figcaption>2. Geleneksel Mezun İftarı</figcaption></figure>
 </div>
@@ -170,27 +170,27 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="kitle"><div class="ic">
 <div class="kitle-bas"><p class="ust-baslik"><svg fill="currentColor" viewbox="0 0 100 100"><use href="#yz"></use></svg>Kimler İçin</p><h2>Mezunlarımızın Derneği, Öğrencilerimizin Yarınki Ağı</h2></div>
 <div class="kitle-izgara">
-<a class="kk mezun" href="#katilin"><img alt="Aile pikniğinde mezunlar ve aileleri" loading="lazy" src="img/piknik.jpg"/><small>Mezunlar</small><h3>Mezuniyet Bir Son Değil, Bağın Başlangıcı</h3><p>Nerede yaşarsanız, nerede çalışırsanız çalışın; aynı sınıflardan geçtiğiniz arkadaşlarınızla, hocalarınızla ve üniversitenizle bağınız sürsün. Tecrübenizi öğrencilerle paylaşın, mezun ağımızda yerinizi alın.</p><em>Mezun Ağına Katılın</em></a>
-<a class="kk" href="#programlar"><img alt="Çimlerde sohbet eden öğrenciler ve mezunlar" loading="lazy" src="img/tercihfest.jpg"/><small>Öğrenciler</small><h3>Bugün Öğrenci, Yarın Mezun Ağının Parçası</h3><p>Lisansüstü atölyeleri, kariyer söyleşileri ve mezun tecrübeleriyle geleceğinize şimdiden hazırlanın.</p><em>Programlara Göz Atın</em></a>
-<a class="kk mensup" href="#katilin"><svg aria-hidden="true"><use href="#yz2"></use></svg><small>Akademik ve İdari Mensuplar</small><h3>Bağımızın İlk Halkası</h3><p>Hocalarımız ve çalışma arkadaşlarımız; bilgi ve tecrübenizle programlarımızda, üyemiz olarak derneğimizde yer alın.</p><em>Üye Olun</em></a>
+<a class="kk mezun" href="#katilin"><img alt="Aile pikniğinde mezunlar ve aileleri" loading="lazy" src="img/piknik.jpg"/><small>Mezunlar</small><h3>Mezuniyet Bir Son Değil, Bağın Başlangıcı</h3><p>Derneğimizin öncelikli hedefi, mezunlarımızın nerede yaşarlarsa yaşasınlar arkadaşlarıyla, hocalarıyla ve üniversiteleriyle bağlarını sürdürmesidir. Mezunlarımız, tecrübelerini öğrencilerle paylaşarak mezun ağında yer almaktadır.</p><em>Üye Olun</em></a>
+<a class="kk" href="#programlar"><img alt="Çimlerde sohbet eden öğrenciler ve mezunlar" loading="lazy" src="img/tercihfest.jpg"/><small>Öğrenciler</small><h3>Bugün Öğrenci, Yarın Mezun Ağının Parçası</h3><p>Öğrencilerimiz, lisansüstü başvuru atölyeleri, kariyer söyleşileri ve mezun tecrübeleri aracılığıyla mezuniyet sonrasına hazırlanmaktadır.</p><em>Programlar</em></a>
+<a class="kk mensup" href="#katilin"><svg aria-hidden="true"><use href="#yz2"></use></svg><small>Akademik ve İdari Mensuplar</small><h3>Bağımızın İlk Halkası</h3><p>Akademik ve idari personelimiz, bilgi ve tecrübeleriyle programlarımıza katkı sunmakta ve derneğimize üye olabilmektedir.</p><em>Üye Olun</em></a>
 </div>
 </div></div>
 <style>
 .blok{padding:88px 0}
 .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .iki .metin{display:flex;flex-direction:column;gap:20px}
-.cerceve{position:relative}
-.cerceve img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.cerceve svg{position:absolute;width:120px;height:120px;right:-34px;top:-34px;fill:var(--zem);stroke:var(--alt);stroke-width:1.4}
+.cerceve{position:relative;isolation:isolate}
+.cerceve img{width:100%;height:auto;position:relative;z-index:1}
+.cerceve svg{position:absolute;z-index:0;width:120px;height:120px;right:-34px;top:-34px;fill:var(--zem);stroke:var(--alt);stroke-width:1.4}
 .alinti{font-size:26px;font-style:italic;color:var(--lac);line-height:1.35;border-left:2px solid var(--alt);padding-left:20px}
 @media (max-width:860px){.iki{grid-template-columns:1fr;gap:40px}.blok{padding:64px 0}.cerceve svg{right:-10px;width:84px;height:84px}}
 </style>
 <div class="blok"><div class="ic iki">
 <div class="metin">
-<p class="ust-baslik"><svg fill="currentColor" viewbox="0 0 100 100"><use href="#yz"></use></svg>Biz Kimiz</p>
-<h2>Mezunlar ile Üniversite Arasındaki Köprü</h2>
-<p class="giris">Gönüllülük esasıyla çalışan bir derneğiz. Mezuniyetin ardından da bağımızı güçlü tutmak, mensuplarımız arasındaki dayanışmayı büyütmek için sosyal, kültürel, akademik ve mesleki programlar düzenliyoruz.</p>
-<p class="alinti">Her mezunumuz, üniversitemizin dünyadaki bir temsilcisidir.</p>
+<p class="ust-baslik"><svg fill="currentColor" viewbox="0 0 100 100"><use href="#yz"></use></svg>Hakkımızda</p>
+<h2>Mezunlarla Üniversite Arasında Köprü</h2>
+<p class="giris">Derneğimiz gönüllülük esasıyla çalışmaktadır. Mezuniyetin ardından da bağları güçlü tutmak ve mensuplar arasındaki dayanışmayı artırmak amacıyla sosyal, kültürel, akademik ve mesleki programlar düzenlemektedir.</p>
+<p class="alinti">Her mezunumuz, üniversitemizi dünyada temsil etmektedir.</p>
 <div class="eylem"><a class="btn cizgi" href="#hakkimizda">Hakkımızda</a></div>
 </div>
 <figure class="cerceve"><svg aria-hidden="true"><use href="#yz2"></use></svg><img alt="2. Geleneksel Mezun İftarı toplu fotoğrafı" loading="lazy" src="img/iftar-grup.jpg"/></figure>
@@ -239,10 +239,10 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </style>
 <div class="blok"><div class="ic">
 <p class="ust-baslik" style="margin-bottom:14px"><svg fill="currentColor" viewbox="0 0 100 100"><use href="#yz"></use></svg>Vizyon Projelerimiz</p>
-<h2 style="margin-bottom:40px">Mezun Ağımızı Yarına Taşıyoruz</h2>
+<h2 style="margin-bottom:40px">Üzerinde Çalıştığımız Projeler</h2>
 <div class="vizyon">
-<article><svg aria-hidden="true"><use href="#yz2"></use></svg><span class="durum">Hazırlanıyor</span><h3>HALDUNİDER Uygulaması</h3><p>Bütün mezunlarımızın ve mensuplarımızın birbirine ulaşabileceği dijital mezun ağı. Hangi ülkede, hangi bölümden, hangi yıl mezun olmuş kimler var, bugün nerede çalışıyor ya da okuyorlar; hepsi tek bir platformda.</p></article>
-<article><svg aria-hidden="true"><use href="#yz2"></use></svg><span class="durum">Hazırlanıyor</span><h3>Dünyadaki Mezunlarımız</h3><p>İbn Haldun Üniversitesi dünyanın dört bir yanından öğrenci ağırlıyor. Ülkesine dönen ya da yurt dışında yaşayan mezunlarımızla bağımızı kalıcı kılmak için onlarla kendi ülkelerinde buluşacağız.</p></article>
+<article><svg aria-hidden="true"><use href="#yz2"></use></svg><span class="durum">Hazırlanıyor</span><h3>HALDUNİDER Uygulaması</h3><p>Mezunlarımızın ve mensuplarımızın birbirine ulaşabileceği bir mobil uygulama hazırlanmaktadır. Uygulamada mezunların yaşadığı ülke, mezun olduğu bölüm ve yıl, bugün çalıştığı ya da öğrenim gördüğü kurum bilgilerine tek bir yerden ulaşılabilecektir.</p></article>
+<article><svg aria-hidden="true"><use href="#yz2"></use></svg><span class="durum">Hazırlanıyor</span><h3>Dünyadaki Mezunlarımız</h3><p>İbn Haldun Üniversitesi dünyanın birçok ülkesinden öğrenci kabul etmektedir. Bu proje ile ülkesine dönen ya da yurt dışında yaşayan mezunlarımızla bulundukları ülkelerde buluşmalar düzenlenmesi hedeflenmektedir.</p></article>
 </div>
 </div></div>
 <style>
@@ -256,7 +256,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </style>
 <div class="cagri">
 <svg aria-hidden="true"><use href="#yz2"></use></svg>
-<div class="ic"><div><h2>Mezun Ağımızda Yerinizi Alın</h2><p>Mezunsanız ağımıza katılın, öğrenciyseniz bugünden tanışalım.</p></div><a class="btn" href="#katilin">Bize Katılın</a></div>
+<div class="ic"><div><h2>HALDUNİDER'e Üye Olun</h2><p>Mezunlar, öğrenciler, akademik ve idari personel üyelik formunu doldurarak derneğimize katılabilir.</p></div><a class="btn" href="#katilin">Üye Olun</a></div>
 </div>
 </section>
 <!-- ============ ORTAK SAYFA BAŞLIĞI ============ -->
@@ -276,7 +276,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </style>
 <!-- ============ HAKKIMIZDA ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="hakkimizda">
-<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Hakkımızda</p><h1>Aynı Çatı, Ortak Bağ</h1><p>Aralık 2022'de kurulan derneğimiz, başta mezunlarımız olmak üzere öğrencilerimizi, akademik ve idari mensuplarımızı bir araya getirir ve bu bağı üniversiteden ayrıldıktan sonra da sürdürür.</p></div></div>
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Hakkımızda</p><h1>Aynı Çatı, Ortak Bağ</h1><p>İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği, Aralık 2022'de İstanbul'da kurulmuş ve Ocak 2024'teki ilk Genel Kurulunun ardından çalışmalarına başlamıştır.</p></div></div>
 <style>
 .kurul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--lac)}
 .kurul div{padding:20px 16px 20px 0;display:flex;flex-direction:column;gap:4px}
@@ -296,9 +296,9 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="bolum iki">
 <div class="metin">
 <h2>Bağımızı Mezuniyetten Sonra da Sürdürüyoruz</h2>
-<p>HALDUNİDER, İbn Haldun Üniversitesi'nin mezunlar ve mensuplar derneğidir. Önceliğimiz mezunlarımızdır: mezuniyetten sonra da birbirlerine ve üniversitelerine bağlı kalmaları için çalışırız. Öğrencilerimiz yarının mezunlarıdır; onları kampüsteyken bu ağla tanıştırırız. Akademik ve idari personelimiz de bu ailenin bir parçasıdır.</p>
-<p>Mensuplarımız arasındaki dayanışmayı güçlendiriyor, mezunlarımızla üniversitemiz arasındaki bağı canlı tutuyor; sosyal, kültürel, akademik ve mesleki programlar düzenliyoruz. Üniversitemizin yanında, onunla iş birliği içinde çalışan ayrı bir çatıyız.</p>
-<p class="alinti">Her mezunumuz, üniversitemizin dünyadaki bir temsilcisidir.</p>
+<p>HALDUNİDER, İbn Haldun Üniversitesi mezunlarının ve mensuplarının derneğidir. Derneğimizin öncelikli hedefi, mezunlarımızın mezuniyetten sonra da birbirleriyle ve üniversiteleriyle bağlarını sürdürmesidir. Yarının mezunları olan öğrencilerimiz bu ağla kampüste tanışmakta, akademik ve idari personelimiz de derneğimizin üyeleri arasında yer almaktadır.</p>
+<p>Derneğimiz, İbn Haldun Üniversitesi mezunları, öğrencileri, akademik ve idari mensupları arasında dayanışmayı güçlendirmek, sosyal, kültürel, bilimsel ve mesleki faaliyetler yürütmek, üyelerinin kariyer, iş ve staj imkanlarına katkı sağlamak ve üniversite ile mezunları arasındaki bağı canlı tutmak amacıyla kurulmuştur. HALDUNİDER, üniversiteden ayrı bir tüzel kişiliğe sahip olup üniversitemizle iş birliği içinde çalışmaktadır.</p>
+<p class="alinti">Her mezunumuz, üniversitemizi dünyada temsil etmektedir.</p>
 </div>
 <figure class="cerceve"><svg aria-hidden="true"><use href="#yz2"></use></svg><img alt="2. Geleneksel Mezun İftarı toplu fotoğrafı" loading="lazy" src="img/iftar-grup.jpg"/></figure>
 </div>
@@ -316,19 +316,19 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="bolum">
 <div class="ayrac"><svg viewbox="0 0 100 100"><use href="#yz"></use></svg></div>
 <h2>Çalışma Gruplarımız</h2>
-<p class="giris">Derneğimizin işleri, tamamı gönüllü mezun ve öğrencilerden oluşan dört çalışma grubunda ve bunların altındaki komisyonlarda yürür.</p>
+<p class="giris">Başkan dahil bütün yöneticiler ve ekip üyeleri gönüllü olarak görev yapmaktadır. Derneğin çalışmaları dört çalışma grubu ve bu grupların altındaki komisyonlar tarafından yürütülmektedir.</p>
 <div class="gruplar">
 <article><svg viewbox="0 0 100 100"><use href="#yz2"></use></svg><div><h3>Etkinlik ve Proje</h3><p>Düzenli programlarımızı, sosyal buluşmalarımızı ve yeni projelerimizi planlar ve hayata geçirir.</p><ul class="kom"><li>Organizasyon ve Etkinlik</li><li>Proje</li><li>Kariyer Gelişim</li><li>Akademi ve Eğitim</li></ul></div></article>
 <article><svg viewbox="0 0 100 100"><use href="#yz2"></use></svg><div><h3>Kurumsal İlişkiler ve İletişim</h3><p>Üniversite birimleri ve kurumlarla iş birliklerimizi, sosyal medyamızı ve kurumsal iletişimimizi yürütür.</p><ul class="kom"><li>Kurumsal İş Birlikleri</li><li>Kurumsal İletişim</li><li>Sosyal Medya</li><li>Web ve Uygulama</li></ul></div></article>
 <article><svg viewbox="0 0 100 100"><use href="#yz2"></use></svg><div><h3>Teşkilat ve İdari İşler</h3><p>Üyelik, aidat ve kayıt işlerini, derneğin idari ve mali düzenini takip eder.</p><ul class="kom"><li>Üye İlişkileri</li><li>Teşkilatlanma</li></ul></div></article>
-<article><svg viewbox="0 0 100 100"><use href="#yz2"></use></svg><div><h3>Uluslararası</h3><p>Uluslararası öğrenci ve mezunlarımızla bağı güçlendirir, dünyadaki mezunlarımızla buluşmaları planlar.</p><ul class="kom"><li>Uluslararası İlişkiler</li></ul></div></article>
+<article><svg viewbox="0 0 100 100"><use href="#yz2"></use></svg><div><h3>Uluslararası</h3><p>Uluslararası öğrenci ve mezunlarla iletişimi yürütür, yurt dışındaki mezunlarla buluşmalar planlar.</p><ul class="kom"><li>Uluslararası İlişkiler</li></ul></div></article>
 </div>
 </div>
 </div>
 </section>
 <!-- ============ PROGRAMLAR ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="programlar">
-<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Programlarımız</p><h1>Her Yıl Tekrarlanan Buluşmalar</h1><p>Akademik yolculuktan kariyere, birlikte okumaktan sofrayı paylaşmaya; HALDUNİDER ailesini bir araya getiren düzenli programlarımız.</p></div></div>
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Programlarımız</p><h1>Her Yıl Tekrarlanan Buluşmalar</h1><p>Derneğimiz akademik gelişim, kariyer ve sosyal alanlarda her yıl düzenli olarak tekrarlanan programlar yürütmektedir.</p></div></div>
 <style>
 .pl{list-style:none;margin:0;padding:0;border-top:2px solid var(--lac)}
 .pl li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding:36px 0;border-bottom:1px solid var(--cz);align-items:start}
@@ -341,18 +341,18 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </style>
 <div class="ic"><div class="bolum">
 <ul class="pl">
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Akademik</small><div><h3>Lisansüstü Başvuru Atölyeleri</h3><p class="slogan">Başvuruyu tek başına yapan kimse kalmasın.</p></div><p>Yüksek lisans ve doktoraya başvuracak öğrenci ve mezunlarımıza, bu süreçten yakın zamanda geçmiş mezunlarımız ve deneyimli hocalarımızla destek oluyoruz.</p></li>
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Akademik</small><div><h3>Süleymaniye Buluşmaları</h3><p class="slogan">Klasik ders halkası geleneğinde, bir hoca etrafında sohbet.</p></div><p>Süleymaniye'nin tarihî atmosferinde bir hocamızla, bir metin ya da soru etrafında toplanıyoruz. Mezun olduktan sonra da birlikte okumaya ve düşünmeye devam ediyoruz.</p></li>
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Kariyer</small><div><h3>Kariyer Yolundan</h3><p class="slogan">Bir mezun, bir masa, bir tecrübe.</p></div><p>Mezunlarımız kariyer yolculuklarını öğrencilerimizle paylaşıyor. Staj, ilk iş ya da alan değişikliği gibi soruların cevabı, bu yolu yürümüş birinden dinleniyor.</p></li>
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Meslek</small><div><h3>İşin Mutfağından</h3><p class="slogan">Kartvizitte yazmayanlar.</p></div><p>Alanında tecrübeli bir konuğumuz, işinin dışarıdan görünmeyen tarafını samimi bir sohbetle anlatıyor. Bir sektöre adım atmadan önce onu içeriden tanımanın yolu.</p></li>
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Kariyer</small><div><h3>Coffee Talks</h3><p class="slogan">Sahne yok, sunum yok; bir fincan kahve var.</p></div><p>Mezunlarımız, öğrencilerimiz ve konuklarımız kahve eşliğinde küçük masalarda buluşuyor, birebir sohbet etme fırsatı buluyor.</p></li>
-<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Sosyal</small><div><h3>Sosyal Buluşmalarımız</h3><p class="slogan">Bir takvimden daha fazlası.</p></div><p>Geleneksel Mezun İftarı, aile pikniği, doğa kampı ve kahvaltılarla HALDUNİDER ailesini her mevsim bir araya getiriyoruz. <a href="#etkinlikler">Etkinliklerimize göz atın.</a></p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Akademik</small><div><h3>Lisansüstü Başvuru Atölyeleri</h3><p class="slogan">Başvuruyu tek başına yapan kimse kalmasın.</p></div><p>Yüksek lisans ve doktora başvurusu yapacak öğrenci ve mezunlara, bu süreçten yakın zamanda geçmiş mezunlar ve deneyimli öğretim üyeleri tarafından destek verilmektedir.</p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Akademik</small><div><h3>Süleymaniye Buluşmaları</h3><p class="slogan">Klasik ders halkası geleneğinde, bir hoca etrafında sohbet.</p></div><p>Süleymaniye'nin tarihi atmosferinde, bir öğretim üyesinin rehberliğinde bir metin ya da soru etrafında bir araya gelinmektedir. Program, mezunların mezuniyetten sonra da birlikte okuma ve düşünme geleneğini sürdürmesini amaçlamaktadır.</p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Kariyer</small><div><h3>Kariyer Yolundan</h3><p class="slogan">Bir mezun, bir masa, bir tecrübe.</p></div><p>Mezunlarımız kariyer yolculuklarını öğrencilerle paylaşmaktadır. Staj, ilk iş ve alan değişikliği gibi konular, bu süreçlerden geçmiş mezunların tecrübeleri üzerinden ele alınmaktadır.</p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Meslek</small><div><h3>İşin Mutfağından</h3><p class="slogan">Kartvizitte yazmayanlar.</p></div><p>Alanında tecrübeli konuklar, mesleklerinin dışarıdan görünmeyen yönlerini samimi bir sohbet ortamında anlatmaktadır. Program, bir sektöre girmeden önce o sektörü yakından tanıma imkanı sunmaktadır.</p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Kariyer</small><div><h3>Coffee Talks</h3><p class="slogan">Sahne yok, sunum yok; bir fincan kahve var.</p></div><p>Mezunlar, öğrenciler ve konuklar kahve eşliğinde küçük masalarda bir araya gelerek birebir sohbet etme imkanı bulmaktadır.</p></li>
+<li><small><svg viewbox="0 0 100 100"><use href="#yz"></use></svg>Sosyal</small><div><h3>Sosyal Buluşmalarımız</h3><p class="slogan">Bir takvimden daha fazlası.</p></div><p>Geleneksel Mezun İftarı, aile pikniği, doğa kampı ve kahvaltılarla HALDUNİDER ailesi her mevsim bir araya gelmektedir. <a href="#etkinlikler">Etkinlikler</a></p></li>
 </ul>
 </div></div>
 </section>
 <!-- ============ ETKİNLİKLER ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="etkinlikler">
-<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Etkinliklerimiz</p><h1>Birlikte Biriktirdiklerimiz</h1><p>Ocak 2024'ten bu yana 20'yi aşkın etkinlik düzenledik. Lisansüstü Başvuru Atölyeleri, Geleneksel Mezun İftarı, Kariyer Yolundan, İşin Mutfağından ve Süleymaniye Buluşmaları bugün her yıl tekrarlanan serilerimiz hâline geldi.</p></div></div>
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Etkinliklerimiz</p><h1>Birlikte Biriktirdiklerimiz</h1><p>Derneğimiz Ocak 2024'ten bu yana 20'nin üzerinde etkinlik düzenlemiştir. Lisansüstü Başvuru Atölyeleri, Geleneksel Mezun İftarı, Kariyer Yolundan, İşin Mutfağından ve Süleymaniye Buluşmaları her yıl düzenli olarak tekrarlanan programlar haline gelmiştir.</p></div></div>
 <style>
 .takvim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--lac)}
 .takvim li{padding:24px 24px 28px 0;display:flex;flex-direction:column;gap:8px}
@@ -372,10 +372,10 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="bolum">
 <h2>Bir Yılımız</h2>
 <ul class="takvim">
-<li><span class="ne">Ramazan</span><h3>Geleneksel Mezun İftarı</h3><p>Mezunlarımızı, hocalarımızı ve öğrencilerimizi her yıl aynı sofrada buluşturuyoruz.</p></li>
-<li><span class="ne">Bahar</span><h3>Doğa Kampı</h3><p>Kadın mezun ve mensuplarımız için üç gün süren bir doğa kampı düzenliyoruz.</p></li>
-<li><span class="ne">Haziran</span><h3>Aile Pikniği</h3><p>Mezunlarımızı aileleri ve çocuklarıyla birlikte doğada ağırlıyoruz.</p></li>
-<li><span class="ne">Tercih Dönemi</span><h3>TercihFest</h3><p>Mezunlarımız aday öğrencilerle buluşuyor; TercihFest '26'da 58 mezunumuz görev aldı.</p></li>
+<li><span class="ne">Ramazan</span><h3>Geleneksel Mezun İftarı</h3><p>Mezunlar, öğretim üyeleri ve öğrenciler her yıl Ramazan ayında aynı sofrada buluşmaktadır.</p></li>
+<li><span class="ne">Bahar</span><h3>Doğa Kampı</h3><p>Kadın mezun ve mensuplarımız için üç gün süren bir doğa kampı düzenlenmektedir.</p></li>
+<li><span class="ne">Haziran</span><h3>Aile Pikniği</h3><p>Mezunlarımız aileleri ve çocuklarıyla birlikte doğada ağırlanmaktadır.</p></li>
+<li><span class="ne">Tercih Dönemi</span><h3>TercihFest</h3><p>Mezunlarımız tercih döneminde aday öğrencilerle buluşmaktadır. TercihFest '26'da 60'a yakın mezunumuz görev almıştır.</p></li>
 </ul>
 </div>
 <div class="bolum">
@@ -394,7 +394,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </section>
 <!-- ============ BİZE KATILIN ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="katilin">
-<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Bize Katılın</p><h1>Aynı Çatının Altında Yerinizi Alın</h1><p>Önce mezunlarımız, ardından öğrencilerimiz; akademik ve idari mensuplarımız ve iş birliği yapmak isteyen kurumlar için de bir yer var.</p></div></div>
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Bize Katılın</p><h1>Aynı Çatı Altında Buluşalım</h1><p>Mezunlar, öğrenciler, akademik ve idari personel ile iş birliği yapmak isteyen kurumlar derneğimizin çalışmalarına katılabilir.</p></div></div>
 <style>
 .kimler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--lac)}
 .kimler article{padding:24px 24px 28px 0;display:flex;flex-direction:column;gap:10px}
@@ -422,10 +422,10 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="ic">
 <div class="bolum">
 <div class="kimler">
-<article class="oncelik"><h3>Mezunlar İçin</h3><p>Mezun ağımıza katılın, tecrübenizi öğrencilerle paylaşın, buluşmalarımızda bir araya gelelim. Derneğimizin önceliği sizsiniz.</p></article>
-<article><h3>Öğrenciler İçin</h3><p>Lisansüstü atölyeleri, kariyer söyleşileri ve mezun deneyimleriyle geleceğinize hazırlanın; gönüllü ekibimizde yer alın.</p></article>
-<article><h3>Akademik ve İdari Mensuplar İçin</h3><p>Bilgi ve tecrübenizi programlarımıza taşıyın, mezunlarımızla bağınızı sürdürün.</p></article>
-<article><h3>Kurumlar İçin</h3><p>Program ortaklığı, burs ve bağış, konuşmacı ve mentor desteği gibi alanlarda birlikte çalışabiliriz.</p></article>
+<article class="oncelik"><h3>Mezunlar İçin</h3><p>Mezunlarımız, mezun ağına katılarak tecrübelerini öğrencilerle paylaşabilir ve buluşmalarımızda yer alabilir. Mezunlar, derneğimizin öncelikli hedef kitlesidir.</p></article>
+<article><h3>Öğrenciler İçin</h3><p>Öğrencilerimiz, lisansüstü atölyeleri, kariyer söyleşileri ve mezun tecrübeleriyle geleceğe hazırlanabilir, gönüllü ekibimizde görev alabilir.</p></article>
+<article><h3>Akademik ve İdari Mensuplar İçin</h3><p>Akademik ve idari personelimiz, bilgi ve tecrübeleriyle programlarımıza katkı sunabilir ve mezunlarla bağlarını sürdürebilir.</p></article>
+<article><h3>Kurumlar İçin</h3><p>Program ortaklığı, burs ve bağış, konuşmacı ve mentor desteği gibi alanlarda kurumlarla iş birliği yapılabilir.</p></article>
 </div>
 <div class="eylem"><a class="btn" href="https://forms.gle/rn1AuXNkHfxbvCDc9" rel="noopener" target="_blank">Üyelik Formu</a></div>
 </div>
@@ -434,10 +434,10 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <div class="kutu koyu-k">
 <svg aria-hidden="true"><use href="#yz2"></use></svg>
 <h3>Bağış ve Burs Desteği</h3>
-<p>İhtiyaç ve başarıya dayalı burslarımızın yanında, bağışçının adını taşıyan özel burslar veriyoruz. Ziraat Katılım Bankası · Alıcı: İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği</p>
+<p>Derneğimiz, ihtiyaç ve başarıya dayalı bursların yanı sıra bağışçının adını taşıyan özel burslar vermektedir. Ziraat Katılım Bankası · Alıcı: İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği</p>
 <div class="iban"><small>Bağış hesabı</small><div><code id="iban1">TR32 0020 9000 0253 7728 0000 01</code><button data-kopya="iban1" type="button">Kopyala</button></div></div>
 <div class="iban"><small>Burs hesabı</small><div><code id="iban2">TR05 0020 9000 0253 7728 0000 02</code><button data-kopya="iban2" type="button">Kopyala</button></div></div>
-<p style="font-size:16px">Açıklamaya adınızı ya da kurumunuzun adını eklemeniz yeterli. Özel burs ve kurumsal destek için info@haldunider.org adresine yazabilirsiniz.</p>
+<p style="font-size:16px">Ödeme açıklamasına ad soyad ya da kurum adının yazılması yeterlidir. Özel burs ve kurumsal destek için info@haldunider.org adresinden iletişime geçilebilir.</p>
 </div>
 </div>
 </div>
@@ -445,7 +445,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </section>
 <!-- ============ İLETİŞİM ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="iletisim">
-<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">İletişim</p><h1>Bize Ulaşın</h1><p>Sorularınız, iş birliği önerileriniz ve destekleriniz için bize yazın.</p></div></div>
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">İletişim</p><h1>Bize Ulaşın</h1><p>Soru, öneri ve iş birliği talepleriniz için bizimle iletişime geçebilirsiniz.</p></div></div>
 <style>
 .ilet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--lac)}
 .ilet>div{padding:32px 32px 32px 0;display:flex;flex-direction:column;gap:14px}
@@ -461,7 +461,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </style>
 <div class="ic"><div class="bolum">
 <div class="ilet">
-<div><span class="ne">E-posta</span><a class="eposta" href="mailto:info@haldunider.org">info@haldunider.org</a><p class="not">Kurumsal iş birliği, burs ve bağış, konuşmacı ve mentor desteği için de bu adrese yazabilirsiniz.</p></div>
+<div><span class="ne">E-posta</span><a class="eposta" href="mailto:info@haldunider.org">info@haldunider.org</a><p class="not">Kurumsal iş birliği, burs ve bağış, konuşmacı ve mentor desteği talepleri de bu adres üzerinden iletilebilir.</p></div>
 <div><span class="ne">Sosyal Medya</span>
 <ul class="sos">
 <li><a href="https://www.instagram.com/haldunider/" rel="noopener" target="_blank">Instagram <span>@haldunider</span></a></li>
