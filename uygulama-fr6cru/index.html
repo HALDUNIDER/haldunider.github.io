@@ -538,7 +538,8 @@ a{color:var(--bor)}
     var soon = [['Aidat ve Bağış', 'Öde düğmesi haldunider.org üzerindeki güvenli ödeme sayfasını açar.'], ['Etkinlik Takvimi', 'Etkinliğe kayıt ve girişte QR kodla katılım.'], ['Kariyer', 'İş ve staj ilanları, CV havuzu.'], ['Mentor Eşleştirme', 'Başvurduğunuz üniversitede okumuş bir mezunla tanışın.'], ['Mezunlardan Haberler', 'Yeni iş, terfi ve yayın haberleri.'], ['Mezun Elçisi', 'Ülke temsilcileri profilde rozetle görünür.'], ['Dijital Üyelik Kartı', 'Kurumsal iş birlikleri ve üyelere özel indirimler.'], ['Mezunların Dünya Haritası', 'Bütün mezunlarımızı tek haritada görün.']];
     function info(a, b) { return '<div class="r"><span>' + a + '</span><span class="muted" style="text-align:right">' + b + '</span></div>'; }
     return '<div class="scroll pad top" style="padding-bottom:24px">' +
-      '<div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:64px;height:64px;font-size:24px">AY</span><div><h1 class="h1" style="font-size:28px">Ayşe Y.</h1><div class="muted" style="font-size:16px">Mezun, İHÜ Sosyoloji 2021 ve 2023</div></div></div>' +
+      '<div style="display:flex;justify-content:flex-end;margin-bottom:12px">' + langToggle(false) + '</div>' +
+      '<div style="display:flex;gap:14px;align-items:center"><span class="av" style="width:64px;height:64px;font-size:24px;flex:none">AY</span><div style="min-width:0"><h1 class="h1" style="font-size:28px">Ayşe Y.</h1><div class="muted" style="font-size:16px">Mezun, İHÜ Sosyoloji 2021 ve 2023</div></div></div>' +
       '<div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px"><div><div class="muted" style="font-size:15px">Son güncelleme</div><div style="font-size:18px;font-weight:600;color:#001E60">20 Haziran 2026</div></div><button data-go="profil-olustur" style="min-height:44px;padding:0 16px;border-radius:2px;background:#9D2235;color:#fff;font-size:17px;font-weight:600;border:0">Güncelle</button></div>' +
       '<div class="lbl" style="margin:24px 0 10px">Bilgilerim</div><div class="card">' + info('İHÜ Lisans', 'Sosyoloji ve Felsefe (ÇAP), 2021') + info('İHÜ Yüksek Lisans', 'Sosyoloji, 2023') + info('Şu An', 'Okuyor ve çalışıyor') + info('Diller', S.lang === 'en' ? S.langs.map(function (x) { return EN[x] || x; }).join(', ') : S.langs.join(', ')) + info('LinkedIn', 'linkedin.com/in/ayse-y') + info('Instagram', '@ayse.y') + info('Eğitim', 'Yüksek Lisans') + info('Üniversite', 'Londra Üniversitesi') + info('Program', 'Kalkınma Çalışmaları') + info('Sektör', 'Sivil Toplum') + info('Konum', 'Londra, İngiltere') + '</div>' +
       '<div class="lbl" style="margin:24px 0 10px">Gizlilik</div><div class="card">' + L.map(function (x) { var on = S.prefs[x[0]]; return '<div class="r"><span>' + x[1] + '</span><button class="sw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" aria-label="' + x[1] + '" data-pref="' + x[0] + '"></button></div>'; }).join('') + '</div>' +
@@ -550,7 +551,7 @@ a{color:var(--bor)}
   function render() {
     var r = route();
     if (!V[r]) r = 'giris';
-    var fl = (r === 'giris' || r === 'ana') ? '' : '<div style="position:absolute;top:calc(var(--top) + 18px);right:16px;z-index:5">' + langToggle(r === 'ulke') + '</div>';
+    var fl = (r === 'giris' || r === 'ana' || r === 'profilim') ? '' : '<div style="position:absolute;top:calc(var(--top) + 18px);right:16px;z-index:5">' + langToggle(r === 'ulke') + '</div>';
     app.innerHTML = '<div class="fade" style="flex:1;display:flex;flex-direction:column;min-height:0">' + V[r]() + '</div>' + fl;
     document.documentElement.lang = S.lang;
     if (S.lang === 'en' && r !== 'giris') translate(app);
