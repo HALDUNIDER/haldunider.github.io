@@ -1124,7 +1124,7 @@ a{color:var(--bor)}
     if (S.lang === 'en' && r !== 'giris') translate(app);
     var msb = document.getElementById('msgs'); if (msb) msb.scrollTop = msb.scrollHeight;
   }
-  function rerender() { var sc = app.querySelectorAll('.scroll'), pos = [].map.call(sc, function (e) { return e.scrollTop; }); var keep = {}; [].forEach.call(app.querySelectorAll('textarea[id],input[id]'), function (el) { keep[el.id] = el.value; }); render(); for (var kid in keep) { var ke = document.getElementById(kid); if (ke && !ke.value) ke.value = keep[kid]; } var f = app.firstChild; if (f) f.classList.remove('fade'); [].forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (pos[i]) e.scrollTop = pos[i]; }); }
+  function rerender() { var sc = app.querySelectorAll('.scroll'), pos = [].map.call(sc, function (e) { return e.scrollTop; }); var keep = {}; [].forEach.call(app.querySelectorAll('textarea[id],input[id]'), function (el) { keep[el.id] = el.value; }); var hadOv = !!app.querySelector('.ov'), shs = app.querySelector('.sheet'), shTop = shs ? shs.scrollTop : 0; render(); if (hadOv) { var ov2 = app.querySelector('.ov'); if (ov2) { ov2.style.animation = 'none'; var sh2 = ov2.querySelector('.sheet'); if (sh2) sh2.scrollTop = shTop; } } for (var kid in keep) { var ke = document.getElementById(kid); if (ke && !ke.value) ke.value = keep[kid]; } var f = app.firstChild; if (f) f.classList.remove('fade'); [].forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (pos[i]) e.scrollTop = pos[i]; }); }
 
   app.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go],[data-set],[data-act],[data-pref],[data-ih],[data-tog],[data-lang],[data-f]');
