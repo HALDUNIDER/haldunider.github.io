@@ -90,6 +90,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <li><a href="#programlar">Programlar</a></li>
 <li><a href="#etkinlikler">Etkinlikler</a></li>
 <li><a href="#katilin">Bize Katılın</a></li>
+<li><a href="#odeme">Aidat ve Bağış</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul>
 </nav>
@@ -436,6 +437,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <svg aria-hidden="true"><use href="#yz2"></use></svg>
 <h3>Bağış ve Burs Desteği</h3>
 <p>Derneğimiz, ihtiyaç ve başarıya dayalı bursların yanı sıra bağışçının adını taşıyan özel burslar vermektedir.</p>
+<div class="eylem"><a class="btn" href="#odeme">Online Ödeme Yap</a></div>
 <div class="iban"><small>Hesap adı</small><div><code class="ad" data-ham="" id="alici">İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği</code><button data-kopya="alici" type="button">Kopyala</button></div></div>
 <div class="iban"><small>Bağış hesabı</small><div><code id="iban1">TR32 0020 9000 0253 7728 0000 01</code><button data-kopya="iban1" type="button">Kopyala</button></div></div>
 <div class="iban"><small>Burs hesabı</small><div><code id="iban2">TR05 0020 9000 0253 7728 0000 02</code><button data-kopya="iban2" type="button">Kopyala</button></div></div>
@@ -444,6 +446,74 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 </div>
 </div>
 </div>
+</section>
+<!-- ============ ÖDEME ============ -->
+<section class="sayfa" data-sayfa="" hidden="" id="odeme">
+<div class="sb"><svg aria-hidden="true"><use href="#yz2"></use></svg><div class="ic"><p class="ust-baslik">Online Ödeme</p><h1>Aidat, Burs ve Bağış</h1><p>Aidat, burs ve bağış ödemeleri anlaşmalı ödeme kuruluşunun güvenli ödeme sayfası üzerinden kredi ya da banka kartıyla yapılabilir.</p></div></div>
+<style>
+.odeme{max-width:720px;margin-inline:auto;width:100%;display:flex;flex-direction:column;gap:22px}
+.sekme{display:flex;border:1px solid var(--lac)}
+.sekme button{flex:1;min-height:48px;font:inherit;font-size:18px;font-weight:600;background:#fff;color:var(--lac);border:0;cursor:pointer}
+.sekme button+button{border-left:1px solid var(--lac)}
+.sekme button[aria-selected="true"]{background:var(--lac);color:#fff}
+.opanel{display:flex;flex-direction:column;gap:14px}
+.opanel[hidden]{display:none}
+.opanel h3{margin:8px 0 0;font-size:19px;color:var(--lac)}
+.secler{display:flex;flex-direction:column;gap:8px}
+.secler.yatay{flex-direction:row;flex-wrap:wrap}
+.sec{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--cz);background:#fff;cursor:pointer}
+.sec:has(input:checked){border-color:var(--lac);background:#F2F4F9}
+.sec input{accent-color:var(--lac);width:20px;height:20px;margin:3px 0 0;flex:none}
+.sec b{display:block;font-size:18px;font-weight:600;color:var(--lac)}
+.sec em{display:block;font-style:normal;font-size:16px;color:var(--sol)}
+.secler.yatay .sec{align-items:center}
+.secler.yatay .sec input{margin:0}
+.alan{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--sol)}
+.alan input{font:inherit;font-size:18px;min-height:48px;padding:0 14px;border:1px solid var(--cz);color:var(--ink)}
+.ck{display:flex;gap:10px;align-items:center;font-size:17px}
+.ck input{width:20px;height:20px;accent-color:var(--lac)}
+.odeme .btn.koyu{background:var(--bor);color:#fff;border-color:var(--bor);justify-content:center;cursor:pointer;font-family:inherit}
+.odeme .btn.koyu:hover{background:#82192A}
+.guven{display:flex;gap:10px;padding:12px 16px;border-left:3px solid var(--alt);background:var(--kag);font-size:16px;color:var(--sol);margin:0}
+.havale-l{font-size:17px;color:var(--lac);text-decoration:underline;text-underline-offset:3px}
+.ouyari{color:var(--bor);font-size:16px;margin:0}
+dialog.odlg{max-width:440px;border:0;padding:28px;box-shadow:0 20px 60px rgba(0,20,60,.3)}
+dialog.odlg::backdrop{background:rgba(0,20,60,.45)}
+dialog.odlg h3{margin:0 0 10px;color:var(--lac)}
+dialog.odlg p{margin:0 0 18px;color:var(--sol)}
+</style>
+<div class="ic"><div class="bolum">
+<div class="odeme">
+<div aria-label="Aidat, Burs ve Bağış" class="sekme" role="tablist"><button aria-selected="true" data-sek="aidat" role="tab" type="button">Aidat</button><button aria-selected="false" data-sek="burs" role="tab" type="button">Burs</button><button aria-selected="false" data-sek="bagis" role="tab" type="button">Bağış</button></div>
+<div class="opanel" data-panel="aidat">
+<p>2026-2027 dönemi yıllık aidat tutarları Yönetim Kurulu kararıyla belirlenmiştir. Son ödeme tarihi 31 Mart 2027.</p>
+<h3>Üyelik Türü</h3>
+<div class="secler"><label class="sec"><input type="radio" name="rol" value="ogrenci"/><span><b>Öğrenci</b><em>500 TL</em></span></label><label class="sec"><input type="radio" name="rol" value="mezun"/><span><b>Mezun</b><em>1.000 TL</em></span></label><label class="sec"><input type="radio" name="rol" value="personel"/><span><b>Akademik ve İdari Personel</b><em>2.000 TL</em></span></label></div>
+<button class="btn koyu" data-ode="aidat" type="button">Aidatı Öde</button>
+</div>
+<div class="opanel" data-panel="burs" hidden="">
+<p>Burs bağışlarının tamamı öğrencilere aktarılır ve dernek organlarınca denetlenir. Burs bağışları, derneğin genel hesabından ayrı bir hesapta toplanır.</p>
+<h3>Burs Seçin</h3>
+<div class="secler"><label class="sec"><input type="radio" name="burs" value="Genel Burs"/><span><b>Genel Burs</b><em>Lisans öğrencileri için.</em></span></label><label class="sec"><input type="radio" name="burs" value="Hafız Sait Dağlıoğlu Bursu"/><span><b>Hafız Sait Dağlıoğlu Bursu</b><em>Hafızlık belgesi olan öğrenciler için.</em></span></label><label class="sec"><input type="radio" name="burs" value="Zeynep Cilan Hukuk Bursu"/><span><b>Zeynep Cilan Hukuk Bursu</b><em>Hukuk Fakültesi öğrencileri için.</em></span></label></div>
+<h3>Destek Şekli</h3>
+<div class="secler"><label class="sec"><input type="radio" name="destek" value="tam"/><span><b>Tam Burs Desteği</b><em>Bir öğrencinin yıllık bursu, 50.000 TL tek seferde.</em></span></label><label class="sec"><input type="radio" name="destek" value="duzenli"/><span><b>Düzenli Destek</b><em>Her ay 5.000 TL, 10 ay boyunca.</em></span></label><label class="sec"><input type="radio" name="destek" value="serbest"/><span><b>Serbest Bağış</b><em>Dilediğiniz tutar, tek seferde.</em></span></label></div>
+<label class="alan" data-serbest="burs" hidden="">Tutar (TL)<input inputmode="numeric" name="burs-tutar" placeholder="Örneğin 750"/></label>
+<button class="btn koyu" data-ode="burs" type="button">Burs Bağışı Yap</button>
+</div>
+<div class="opanel" data-panel="bagis" hidden="">
+<p>Genel bağışlar buluşmalarımız, öğrenci destekleri ve derneğin çalışmaları için kullanılır.</p>
+<h3>Tutar Seçin</h3>
+<div class="secler yatay"><label class="sec"><input type="radio" name="tutar" value="250 TL"/><span><b>250 TL</b></span></label><label class="sec"><input type="radio" name="tutar" value="500 TL"/><span><b>500 TL</b></span></label><label class="sec"><input type="radio" name="tutar" value="1.000 TL"/><span><b>1.000 TL</b></span></label><label class="sec"><input type="radio" name="tutar" value="baska"/><span><b>Başka Tutar</b></span></label></div>
+<label class="alan" data-serbest="bagis" hidden="">Tutar (TL)<input inputmode="numeric" name="bagis-tutar" placeholder="Örneğin 750"/></label>
+<label class="ck"><input name="aylik" type="checkbox"/><span>Her ay düzenli bağış yapmak istiyorum.</span></label>
+<button class="btn koyu" data-ode="bagis" type="button">Bağış Yap</button>
+</div>
+<p class="ouyari" hidden="" role="alert">Lütfen önce seçim yapın.</p>
+<p class="guven">Kart bilgileriniz yalnızca anlaşmalı ödeme kuruluşuna iletilir, dernek tarafından görülmez ve saklanmaz. Makbuzunuz e-posta adresinize gönderilir.</p>
+<a class="havale-l" href="#katilin">Havale ya da EFT ile göndermek için hesap bilgileri</a>
+</div>
+</div></div>
+<dialog class="odlg" id="odlg"><h3>Kartla Ödeme Yakında</h3><p>Kartla ödeme altyapısı ödeme kuruluşuyla sözleşme tamamlandığında açılacaktır. Bu süre içinde ödemenizi havale ya da EFT ile yapabilirsiniz.</p><div class="eylem"><a class="btn koyu" href="#katilin" style="background:var(--bor);color:#fff;border-color:var(--bor)">Hesap Bilgileri</a><button class="btn cizgi" style="color:var(--lac);border-color:var(--lac);background:#fff;font-family:inherit;cursor:pointer" type="button" value="kapat">Tamam</button></div></dialog>
 </section>
 <!-- ============ İLETİŞİM ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="iletisim">
@@ -522,6 +592,34 @@ footer .alt{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;displa
     try{navigator.clipboard.writeText(metin).then(()=>{b.textContent='Kopyalandı'},sec)}catch(e){sec()}
     setTimeout(()=>{b.textContent='Kopyala'},2500);
   }));
+}
+</script>
+<script>
+{
+  /* Ödeme kuruluşuyla sözleşme yapılınca her tür için ödeme linkini buraya yazın (ör. iyzico ya da PayTR "link ile ödeme").
+     Boş kaldıkça düğme "yakında" penceresini açar. */
+  const ODEME_LINK={aidat:'',burs:'',bagis:''};
+  const kap=document.querySelector('.odeme');
+  if(kap){
+    const sekler=[...kap.querySelectorAll('[data-sek]')],paneller=[...kap.querySelectorAll('[data-panel]')],uyari=kap.querySelector('.ouyari'),dlg=document.getElementById('odlg');
+    const ac=k=>{sekler.forEach(b=>b.setAttribute('aria-selected',b.dataset.sek===k));paneller.forEach(p=>p.hidden=p.dataset.panel!==k);uyari.hidden=true};
+    sekler.forEach(b=>b.addEventListener('click',()=>ac(b.dataset.sek)));
+    const q=new URLSearchParams(location.search).get('tur');if(q&&['aidat','burs','bagis'].includes(q))ac(q);
+    kap.addEventListener('change',e=>{
+      if(e.target.name==='destek')kap.querySelector('[data-serbest="burs"]').hidden=e.target.value!=='serbest';
+      if(e.target.name==='tutar')kap.querySelector('[data-serbest="bagis"]').hidden=e.target.value!=='baska';
+      uyari.hidden=true;
+    });
+    const sec=n=>{const i=kap.querySelector('input[name="'+n+'"]:checked');return i?i.value:''};
+    kap.querySelectorAll('[data-ode]').forEach(b=>b.addEventListener('click',()=>{
+      const t=b.dataset.ode;
+      const tamam=t==='aidat'?sec('rol'):t==='burs'?(sec('burs')&&sec('destek')&&(sec('destek')!=='serbest'||kap.querySelector('[name="burs-tutar"]').value.trim())):(sec('tutar')&&(sec('tutar')!=='baska'||kap.querySelector('[name="bagis-tutar"]').value.trim()));
+      if(!tamam){uyari.hidden=false;return}
+      if(ODEME_LINK[t]){location.href=ODEME_LINK[t];return}
+      dlg.showModal();
+    }));
+    dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.value==='kapat'||e.target.tagName==='A')dlg.close()});
+  }
 }
 </script>
 </body>
