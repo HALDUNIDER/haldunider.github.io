@@ -402,6 +402,7 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 .kimler article+article{padding-left:24px;border-left:1px solid var(--cz)}
 .kimler p{color:var(--sol);font-size:18px}
 .kimler .oncelik h3{color:var(--bor)}
+#hesaplar{scroll-margin-top:100px}
 .aidat{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:820px;margin-inline:auto}
 .iban code.ad{font-size:19px;letter-spacing:0}
 .kutu{background:var(--kag);padding:36px;display:flex;flex-direction:column;gap:16px}
@@ -430,20 +431,6 @@ nav a[aria-current=page]{color:var(--bor);border-bottom-color:var(--bor)}
 <article><h3>Kurumlar İçin</h3><p>Program ortaklığı, burs ve bağış, konuşmacı ve mentor desteği gibi alanlarda kurumlarla iş birliği yapılabilir.</p></article>
 </div>
 <div class="eylem"><a class="btn" href="https://forms.gle/rn1AuXNkHfxbvCDc9" rel="noopener" target="_blank">Üyelik Formu</a></div>
-</div>
-<div class="bolum">
-<div class="aidat">
-<div class="kutu koyu-k">
-<svg aria-hidden="true"><use href="#yz2"></use></svg>
-<h3>Bağış ve Burs Desteği</h3>
-<p>Derneğimiz, ihtiyaç ve başarıya dayalı bursların yanı sıra bağışçının adını taşıyan özel burslar vermektedir.</p>
-<div class="eylem"><a class="btn" href="#odeme">Online Ödeme Yap</a></div>
-<div class="iban"><small>Hesap adı</small><div><code class="ad" data-ham="" id="alici">İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği</code><button data-kopya="alici" type="button">Kopyala</button></div></div>
-<div class="iban"><small>Bağış hesabı</small><div><code id="iban1">TR32 0020 9000 0253 7728 0000 01</code><button data-kopya="iban1" type="button">Kopyala</button></div></div>
-<div class="iban"><small>Burs hesabı</small><div><code id="iban2">TR05 0020 9000 0253 7728 0000 02</code><button data-kopya="iban2" type="button">Kopyala</button></div></div>
-<p style="font-size:16px">Ödeme açıklamasına ad soyad ya da kurum adının yazılması yeterlidir. Özel burs ve kurumsal destek için info@haldunider.org adresinden iletişime geçilebilir.</p>
-</div>
-</div>
 </div>
 </div>
 </section>
@@ -510,10 +497,24 @@ dialog.odlg p{margin:0 0 18px;color:var(--sol)}
 </div>
 <p class="ouyari" hidden="" role="alert">Lütfen önce seçim yapın.</p>
 <p class="guven">Kart bilgileriniz yalnızca anlaşmalı ödeme kuruluşuna iletilir, dernek tarafından görülmez ve saklanmaz. Makbuzunuz e-posta adresinize gönderilir.</p>
-<a class="havale-l" href="#katilin">Havale ya da EFT ile göndermek için hesap bilgileri</a>
+<a class="havale-l" href="#odeme" data-git="hesaplar">Havale ya da EFT ile göndermek için hesap bilgileri</a>
 </div>
-</div></div>
-<dialog class="odlg" id="odlg"><h3>Kartla Ödeme Yakında</h3><p>Kartla ödeme altyapısı ödeme kuruluşuyla sözleşme tamamlandığında açılacaktır. Bu süre içinde ödemenizi havale ya da EFT ile yapabilirsiniz.</p><div class="eylem"><a class="btn koyu" href="#katilin" style="background:var(--bor);color:#fff;border-color:var(--bor)">Hesap Bilgileri</a><button class="btn cizgi" style="color:var(--lac);border-color:var(--lac);background:#fff;font-family:inherit;cursor:pointer" type="button" value="kapat">Tamam</button></div></dialog>
+</div>
+<div class="bolum">
+<div class="aidat" id="hesaplar">
+<div class="kutu koyu-k">
+<svg aria-hidden="true"><use href="#yz2"></use></svg>
+<h3>Bağış ve Burs Desteği</h3>
+<p>Derneğimiz, ihtiyaç ve başarıya dayalı bursların yanı sıra bağışçının adını taşıyan özel burslar vermektedir.</p>
+<div class="iban"><small>Hesap adı</small><div><code class="ad" data-ham="" id="alici">İbn Haldun Üniversitesi Mezunları ve Mensupları Derneği</code><button data-kopya="alici" type="button">Kopyala</button></div></div>
+<div class="iban"><small>Bağış hesabı</small><div><code id="iban1">TR32 0020 9000 0253 7728 0000 01</code><button data-kopya="iban1" type="button">Kopyala</button></div></div>
+<div class="iban"><small>Burs hesabı</small><div><code id="iban2">TR05 0020 9000 0253 7728 0000 02</code><button data-kopya="iban2" type="button">Kopyala</button></div></div>
+<p style="font-size:16px">Ödeme açıklamasına ad soyad ya da kurum adının yazılması yeterlidir. Özel burs ve kurumsal destek için info@haldunider.org adresinden iletişime geçilebilir.</p>
+</div>
+</div>
+</div>
+</div>
+<dialog class="odlg" id="odlg"><h3>Kartla Ödeme Yakında</h3><p>Kartla ödeme altyapısı ödeme kuruluşuyla sözleşme tamamlandığında açılacaktır. Bu süre içinde ödemenizi havale ya da EFT ile yapabilirsiniz.</p><div class="eylem"><a class="btn koyu" href="#odeme" data-git="hesaplar" style="background:var(--bor);color:#fff;border-color:var(--bor)">Hesap Bilgileri</a><button class="btn cizgi" style="color:var(--lac);border-color:var(--lac);background:#fff;font-family:inherit;cursor:pointer" type="button" value="kapat">Tamam</button></div></dialog>
 </section>
 <!-- ============ İLETİŞİM ============ -->
 <section class="sayfa" data-sayfa="" hidden="" id="iletisim">
@@ -619,6 +620,7 @@ footer .alt{border-top:1px solid rgba(255,255,255,.15);padding-block:18px;displa
       dlg.showModal();
     }));
     dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.value==='kapat'||e.target.tagName==='A')dlg.close()});
+    document.querySelectorAll('[data-git]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();dlg.open&&dlg.close();document.getElementById(a.dataset.git).scrollIntoView({behavior:'smooth',block:'start'})}));
   }
 }
 </script>
